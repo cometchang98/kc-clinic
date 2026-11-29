@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="vitals">
   <meta name="description" content="凱程診所醫護版活動筆記：許凱程醫師（宏碁智醫總經理暨醫療長）於台灣基層糖尿病學會 115 年冬季會「AI智慧醫療新視野」演講「AI 醫療新邊界：創新、法律、隱私與主權」重點整理，涵蓋人工智慧基本法、衛福部醫療生成式 AI 指引、隱私與資料主權、FHIR 互通與三大醫院 AI 中心。">
   <title>AI 醫療新邊界：創新、法律、隱私與主權｜凱程診所醫護版</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -789,7 +787,7 @@
           <article class="status-card" data-status="alert">
             <span class="figure-label">AI 眼底篩檢 HTA 成本效用</span>
             <div class="figure-value tabular">NT$9,555 / QALY</div>
-            <p class="figure-caption">VeriSee DR 醫療科技評估：增加 0.76 QALY（超過 9 個月的健康生活品質），遠低於 2019 年 3 倍人均 GDP 門檻（郭玟妤等，台灣公共衛生雜誌 2025;44(3):257-268）。</p>
+            <p class="figure-caption">依投影片第 41 頁：品質調整生命年 +0.76 QALY（延長超過 9 個月的健康生活品質），遞增成本效用比 NT$9,555 per QALY，遠低於 2019 年 3 倍人均 GDP 門檻。</p>
           </article>
         </div>
 
@@ -816,7 +814,7 @@
         </div>
         <div class="prose-stack">
           <p>
-            講者開場介紹宏碁智醫的緣起：宏碁創辦人約在 2018 年起希望結合 <strong>ICT（資訊與通訊科技）產業與醫療</strong>，因而成立宏碁智醫。講者本身是神經科醫師，又有電機碩士與化工博士背景，曾赴美國 NIH 研究，並主持過醫學中心的人工智慧中心。
+            講者開場介紹宏碁智醫的緣起：宏碁約自 2018 年起希望結合 <strong>ICT（資訊與通訊科技）產業與醫療</strong>，因而成立宏碁智醫。講者本身是神經科醫師，又有電機碩士與化工博士背景，曾赴美國 NIH 研究，並主持過醫學中心的人工智慧中心。
           </p>
           <p>
             AI 的發展歷經數次高峰與低谷：1950 年代提出「人工智慧」一詞，早期以<strong>規則式（rule-based）專家系統</strong>為主；醫療上最有名的是 IBM Watson，講者認為它最後沒有成功，是因為規則太多、難以持續跟上。2012 年起，卷積神經網路（CNN）與李飛飛團隊建立的 ImageNet 大型影像資料庫帶動深度學習；Google 團隊提出 Transformer 架構（〈Attention Is All You Need〉）後，大型語言模型（LLM）快速發展，2022 年起生成式 AI 普及。講者也提到 2024 年諾貝爾物理獎與化學獎都頒給了與 AI 相關的研究。
@@ -894,7 +892,7 @@
             數發部《人工智慧風險分類框架》v1.0 採<strong>盤點 → 識別 → 評估 → 應對</strong>四步驟，先看應用情境，再看危害程度；投影片強調這<strong>不是直接照搬歐盟四級分類</strong>，而是由主管機關按情境與影響認定。高風險 AI 對應三個條文：§5 高風險警示、§16 風險管理、§17 責任與救濟。另外，「是否屬高風險」與「是否屬醫療器材」是兩個不同問題。
           </p>
           <p>
-            講者以自家公司走過的取證經驗舉例：純文書類 AI 不一定需要醫材取證；一旦涉及診斷，就屬醫療器材，須向食藥署（或其他國家主管機關）取證。講者表示其公司有多項二級醫材申請經驗。是否屬醫材依預定用途判斷，必要時可向食藥署申請屬性判斷。
+            講者以自家公司走過的取證經驗舉例：純文書類 AI 不一定需要醫材取證；一旦涉及診斷，就屬醫療器材，須向食藥署（或其他國家主管機關）取證。講者表示其公司有二級醫材申請經驗。是否屬醫材依預定用途判斷，必要時可向食藥署申請屬性判斷。
           </p>
         </div>
 
@@ -916,7 +914,7 @@
 
         <div class="prose-stack">
           <h3 class="subhead">衛福部《醫療機構應用生成式人工智慧指引》：全生命週期三階段</h3>
-          <p>2026/05/29 函頒，屬<strong>行政指導性質、非強制性規定</strong>，也不取代《個人資料保護法》、《醫療法》及醫療器材法規。</p>
+          <p>2026/05/29 函頒，屬<strong>行政指導性質、非強制性規定</strong>，也不取代《個人資料保護法》、《醫療法》及醫療器材法規。該指引原文並載明：人工智慧代理系統（AI Agent System）因自主決策與採取行動可能引發更高之病人安全、醫療責任與合規性風險，相關規範與適法性仍有待探討，尚不列入本指引之適用對象。</p>
         </div>
         <div class="inquiry-grid">
           <article class="inquiry-card">
@@ -948,7 +946,7 @@
             基本法第 14 條要求將個資保護納入預設與設計（Privacy by Design / Default）。講者以<strong>資料最小化原則</strong>舉例：眼底影像 AI 只需要眼底攝影影像，不需要姓名、身分證字號、地址、電話。投影片把資料流畫成：<strong>醫院資料（病歷／影像／語音）→ 資料治理閘道（授權・最小化・去識別）→ AI 模型（地端或合規雲端）→ 臨床輸出（覆核・紀錄・稽核）</strong>，並搭配目的限制、供應商管理（明訂留存、再利用及模型訓練權限）、稽核與安全三項配套。
           </p>
           <p>
-            關於主權，講者說明：規範<strong>沒有強制</strong>每個單位都要自建機房或使用地端儲存，資料是可以上雲的；但上雲時最重要的是透明——資料流向、授權、誰可以取得、誰可以使用。使用 Google、微軟、AWS 等大型雲端服務時，要留意是否有在地（臺灣）機房、是否已去識別；講者也提到大家常講的 HIPAA 合規要求。投影片的結論是：<strong>主權 AI 是政策方向與治理能力，不等於基本法全面要求資料在地化。</strong>
+            關於主權，講者說明：規範<strong>沒有強制</strong>每個單位都要自建機房或使用地端儲存，資料是可以上雲的；但上雲時最重要的是透明——資料流向、授權、誰可以取得、誰可以使用。使用 Google、微軟、AWS 等大型雲端服務時，要留意是否有在地（臺灣）機房、是否已去識別；講者也提到大家常講的 HIPAA 合規要求。須說明的是，HIPAA 為美國法規，美國主管機關並不核發官方的「HIPAA 認證」，實務上常見的是業者或第三方之符合性聲明。投影片的結論是：<strong>主權 AI 是政策方向與治理能力，不等於基本法全面要求資料在地化。</strong>
           </p>
         </div>
         <div class="card-grid" aria-label="醫療 AI 主權四面向">
@@ -983,7 +981,7 @@
             2026 年 1 月 6 日，美國猶他州商務部（Department of Commerce）人工智慧政策辦公室宣布與 AI 醫療平台 <strong>Doctronic</strong> 合作，在監理沙盒框架下試辦由 AI 處理<strong>慢性病處方續開（refill／renewal）</strong>。依猶他州官方公告，試辦範圍限於已由醫師開立過的藥物，提供 30、60 或 90 天的續方，不開立新處方、不調整治療計畫、不含管制藥品，並有醫師監督。講者現場另提到皮膚科（如青春痘）影像判讀後開藥的情境；此項不在猶他州官方公告的試辦範圍內，宜視為講者對未來應用的舉例。
           </p>
           <p>
-            這個試辦引發不少爭議。投影片引用 <strong>2026 年 4 月 20 日猶他州醫師執照委員會（Utah Medical Licensing Board）</strong>的聲明：未諮詢醫師委員會即推動此協議，可能讓民眾承受風險，強烈建議立即暫停、進一步討論。投影片（改編自 siantsuei.com）另列：德州與懷俄明州以監管變通方式開始測試 AI 自動續方；亞利桑那與密蘇里州正與相關平台洽談；至少 11 州立法限制 AI 用於病人照護；至少 7 州禁止保險公司未經醫師審查即以 AI 自動拒賠或拒絕事前審查。
+            講者指出此試辦引發不少爭議。依投影片第 16 頁（改編自 siantsuei.com）：德州與懷俄明州以監管變通方式開始測試 AI 自動續方；亞利桑那與密蘇里州正與相關平台洽談；至少 11 州立法限制 AI 用於病人照護；至少 7 州禁止保險公司未經醫師審查即以 AI 自動拒賠或拒絕事前審查。
           </p>
         </div>
         <div class="callout">
@@ -1000,24 +998,24 @@
         </div>
         <div class="prose-stack">
           <p>
-            講者提到，過去在 BTC 會議中就一直討論臺灣要有自己的資料平台；並引述楊泮池校長「臺灣可能成為 AI 殖民地」的憂慮——臺灣的醫療資料常經由國外公司（投影片以 TriNetX 為國際資料例）流通，臺灣自己的人反而不容易使用。2026 年 1 月，<strong>台灣健康網路平台公司（TwHealth Nexus）</strong>揭牌，定位為臺灣首個 RWD（真實世界資料）國家級平台，串接醫院、診所、長照、健康／運動資料與國際資料，強調跨院、跨域、病人掌控（依投影片新聞圖說與架構圖，Courtesy 蔡秉晃醫師）。
+            講者提到，過去在 BTC 會議中就一直討論臺灣要有自己的資料平台；楊泮池校長曾提醒臺灣可能成為 AI 殖民地。2026 年 1 月，<strong>台灣健康網路平台公司（TwHealth Nexus）</strong>揭牌，定位為臺灣首個 RWD（真實世界資料）國家級平台，串接醫院、診所、長照、健康／運動資料與國際資料，強調跨院、跨域、病人掌控。依投影片第 17 頁，TriNetX 是該平台國際資料合作的來源之一（新聞圖說與架構圖 Courtesy 蔡秉晃醫師）。
           </p>
         </div>
 
         <div class="section-band">
           <div class="mode-bar" style="justify-content: space-between;">
             <div>
-              <h3 class="subhead">模式切換：資料治理 2.0 vs. 3.0</h3>
-              <p class="figure-caption">投影片以「典範轉移：從數據集中到病人自主」對照兩種模式。</p>
+              <h3 class="subhead">模式切換：Web 2.0 vs. Web 3.0</h3>
+              <p class="figure-caption">投影片第 18 頁以「典範轉移：從數據集中到病人自主」對照 Web 2.0 與 Web 3.0 兩種模式。</p>
             </div>
             <div class="mode-bar" role="group" aria-label="選擇資料治理模式">
-              <button type="button" class="btn-secondary btn-toggle" id="gov-btn-v2" aria-pressed="false" onclick="setGovMode('v2')">2.0 集中式資料湖</button>
-              <button type="button" class="btn-secondary btn-toggle" id="gov-btn-v3" aria-pressed="true" onclick="setGovMode('v3')">3.0 動態同意</button>
+              <button type="button" class="btn-secondary btn-toggle" id="gov-btn-v2" aria-pressed="false" onclick="setGovMode('v2')">Web 2.0 集中式資料湖</button>
+              <button type="button" class="btn-secondary btn-toggle" id="gov-btn-v3" aria-pressed="true" onclick="setGovMode('v3')">Web 3.0 我的數據，我做主</button>
             </div>
           </div>
           <div class="table-wrap">
             <table class="vitals-table" aria-label="資料治理模式對照">
-              <thead><tr><th scope="col" style="width:28%;">面向</th><th scope="col" id="gov-col-header">3.0：我的數據，我做主</th></tr></thead>
+              <thead><tr><th scope="col" style="width:28%;">面向</th><th scope="col" id="gov-col-header">Web 3.0：我的數據，我做主</th></tr></thead>
               <tbody id="gov-table-body"></tbody>
             </table>
           </div>
@@ -1026,13 +1024,13 @@
 
         <div class="prose-stack">
           <p>
-            理想很美好，現實是各家醫院的 HIS 系統、各科的資料格式都不一樣，資料「撞不起來」。講者因此推動以 <strong>FHIR（Fast Healthcare Interoperability Resources）</strong>打造「無圍牆的智慧醫院」，並採用衛福部推動的 TW Core IG 作為共同規格。
+            理想很美好，現實是各家醫院的 HIS 系統、各科的資料格式都不一樣，資料「撞不起來」。講者指出，衛福部資訊處（李建璋處長）一直推動以 <strong>FHIR（Fast Healthcare Interoperability Resources）</strong>打造「無圍牆的智慧醫院」，並以衛福部 TW Core IG 作為共同規格。
           </p>
         </div>
 
         <div class="section-band">
           <div>
-            <h3 class="subhead">互動探索：講者介紹的 FHIR 四大功能</h3>
+            <h3 class="subhead">互動探索：FHIR 的四項功能</h3>
             <p class="figure-caption">點選左側功能，查看用途與講者舉的例子。</p>
           </div>
           <div class="interactive-split">
@@ -1071,30 +1069,30 @@
         <div class="prose-stack">
           <h3 class="subhead">給付實例：AI 眼底篩檢的醫療科技評估（HTA）</h3>
           <p>
-            講者指出，AI 一開始多以自費方式使用，但臺灣健保普及，自費推動會遇到阻力；要取得健保給付，必須證明<strong>對病人有好處、也能節省健保支出</strong>，因此要設計 HTA。投影片以 VeriSee DR（AI 輔助糖尿病視網膜病變判讀）為例：台大 AI 影響性研究中心進行臨床試驗（眼科端看準確度，非眼科端以隨機對照試驗看檢出率等臨床效益）；HTA 研究使用 1 家醫學中心加 1 家區域醫院、2019–2023 年回溯性資料，並以焦點團體訪談收集專家意見。
+            講者指出，AI 一開始多以自費方式使用，但臺灣健保普及，自費推動會遇到阻力；要取得健保給付，必須證明<strong>對病人有好處、也能節省健保支出</strong>，因此要設計 HTA。投影片以 VeriSee DR（AI 輔助糖尿病視網膜病變判讀）為例。投影片第 39 頁顯示台大 AI 影響性研究中心進行臨床試驗（眼科端看準確度，非眼科端以隨機對照試驗看檢出率等臨床效益）。依投影片第 40 頁，該 HTA 之研究設計為：資料來源為 1 家醫學中心加 1 家區域醫院、2019–2023 年的回溯性資料；資料收集 16,000 筆病歷、3000 張影像；質性研究為 4 場焦點團體訪談專家意見。
           </p>
         </div>
         <div class="card-grid" aria-label="VeriSee DR HTA 結果">
           <article class="status-card" data-status="ok">
             <span class="figure-label">品質調整生命年</span>
             <div class="figure-value tabular">+0.76 QALY</div>
-            <p class="figure-caption" data-status="ok">延長超過 9 個月的健康生活品質。</p>
+            <p class="figure-caption" data-status="ok">依投影片第 41 頁：延長超過 9 個月的健康生活品質。</p>
           </article>
           <article class="status-card" data-status="info">
             <span class="figure-label">遞增成本效用比（ICUR）</span>
             <div class="figure-value tabular">NT$9,555</div>
-            <p class="figure-caption">每增加 1 個 QALY 的成本，遠低於 2019 年 3 倍人均 GDP 的閾值。</p>
+            <p class="figure-caption">依投影片第 41 頁：每增加 1 個 QALY 的成本（ICUR），遠低於 2019 年 3 倍人均 GDP 的閾值。</p>
           </article>
         </div>
-        <p class="figure-caption">出處：郭玟妤、連加恩、蕭鈺靜、滕欣、謝佩芬、楊惇筑、董鈺琪（2025）。人工智慧輔助診斷糖尿病視網膜病變之成本效用分析。台灣公共衛生雜誌，44(3)，257-268。doi:10.6288/TJPH.202506_44(3).113080</p>
+        <p class="figure-caption">投影片第 41 頁所列文獻：郭玟妤、連加恩、蕭鈺靜、滕欣、謝佩芬、楊惇筑、董鈺琪（2025）。人工智慧輔助診斷糖尿病視網膜病變之成本效用分析。台灣公共衛生雜誌，44(3)，257-268。doi:10.6288/TJPH.202506_44(3).113080</p>
 
         <div class="prose-stack">
           <h3 class="subhead">應用實例：腦中風次級預防個管服務</h3>
           <p>
-            中風病人需要長期追蹤，傳統仰賴醫院個案管理師或診所人力，人力負擔大。投影片引用一篇 2024 年德國前瞻性世代研究（SOS-Care，<em>Journal of Neurology</em> 2024;271:5333-5342）：僅接受常規照護時，<strong>中風後第一年再中風機率高達 14%</strong>；導入中風後個案管理，<strong>每年可降低近 10% 的再中風機率</strong>。
+            中風病人需要長期追蹤，傳統仰賴醫院個案管理師或診所人力，人力負擔大。依投影片第 42 頁引用之一篇 2024 年德國研究（SOS-Care，<em>Journal of Neurology</em> 2024;271:5333-5342）：「僅接受常規照護的情況下，中風後第一年，再中風機率高達 14%。」「導入中風後個案管理，每年可降低近 10% 再中風機率。」
           </p>
           <p>
-            宏碁智醫與新光吳火獅紀念醫院合作的次級預防系統，以 LINE 與 App 輸入資料、搭配穿戴式裝置，經雲端 AI 分析後回饋個案管理師與醫院系統，並自動生成衛教報告，形成持續的數據流。講者表示此系統已在新光醫院實際使用、可降低再中風發生率；本場演講並未呈現該院的具體成效數字。
+            依投影片第 43 頁，宏碁智醫與新光吳火獅紀念醫院合作次級預防系統，以 LINE 與 App 輸入資料、搭配穿戴式裝置，經雲端 AI 分析後回饋個案管理師與醫院系統，並自動生成衛教報告，形成持續的數據流。
           </p>
         </div>
       </section>
@@ -1141,8 +1139,9 @@
 
       <footer class="source-footer">
         <strong>資料來源與背景說明</strong>
-        <span>本頁整理自許凱程醫師於台灣基層糖尿病學會 115 年冬季會「AI智慧醫療新視野」（2026-11-29，高雄萬豪酒店 10 樓皇喜C廳）14:00–14:30 演講「AI 醫療新邊界：創新、法律、隱私與主權」之現場錄音與投影片（投影片封面標示日期為 2026-11-26）。文中法規時程與條文分組、衛福部指引、數發部風險分類框架、三大醫院 AI 中心資料，均依講者投影片所引用之來源（立法院、全國法規資料庫、衛福部、行政院、數發部；衛福部資訊處）；猶他州案例另對照猶他州商務部 2026-01-06 官方新聞稿；HTA 數據出自郭玟妤等（台灣公共衛生雜誌 2025;44(3):257-268）；再中風數據出自投影片引用之 SOS-Care 研究（<em>J Neurol</em> 2024;271:5333-5342）。法條與日期如需正式引用，請以官方原文為準。</span>
+        <span>本頁整理自許凱程醫師於台灣基層糖尿病學會 115 年冬季會「AI智慧醫療新視野」（2026-11-29，高雄萬豪酒店 10 樓皇喜C廳）14:00–14:30 演講「AI 醫療新邊界：創新、法律、隱私與主權」之現場錄音與投影片（投影片封面標示日期為 2026-11-26）。文中法規時程與條文分組、衛福部指引、數發部風險分類框架、三大醫院 AI 中心資料，均依講者投影片所引用之來源（立法院、全國法規資料庫、衛福部、行政院、數發部；衛福部資訊處）；猶他州案例另對照猶他州商務部 2026-01-06 官方新聞稿；文中 VeriSee DR 之 HTA 研究設計與 +0.76 QALY、NT$9,555 等數字依投影片第 40、41 頁（該頁並列出郭玟妤等，台灣公共衛生雜誌 2025;44(3):257-268）；再中風相關文字依投影片第 42 頁引用之 SOS-Care 研究（<em>J Neurol</em> 2024;271:5333-5342）。法條與日期如需正式引用，請以官方原文為準。</span>
         <span><strong>講者：</strong>許凱程醫師（宏碁智醫股份有限公司 總經理暨醫療長；台大醫院神經部兼任主治醫師；國立臺灣大學醫學系兼任副教授）　｜　<strong>主持：</strong>辛世杰院長（吉泰內科診所）　｜　<strong>網頁製作：</strong>凱程診所 張凱傑醫師</span>
+        <span><strong>利益揭露：</strong>本場演講提及的 aiMed、VeriSee、aiSumMed、VeriOsteo 及 VeriSee DR 醫療科技評估案例，均為講者所屬宏碁智醫之產品。</span>
         <span><strong>AI 使用說明：</strong>本頁在整理與製作過程中使用 AI 工具輔助（語音轉寫與筆記草稿），引用數字已逐項對照投影片與錄音；無法確認的口述數字已改為中性敘述或刪除。</span>
         <span>本頁為演講重點筆記，非講者官方講義。供醫護團隊教育參考，不構成法律意見，也不能取代最新法規、主管機關公告或臨床判斷。</span>
       </footer>
@@ -1162,14 +1161,14 @@
 
     const SCENARIOS = [
       { title: `文書草稿／aiMed`, oversight: `醫師覆核後簽署`, risk: `錯誤、遺漏、語音個資`, talk: `講者表示純文書類 AI 的風險相對較低，不一定需要醫材取證，但仍須醫師覆核。` },
-      { title: `眼底影像篩檢／VeriSee`, oversight: `依核准用途與臨床流程`, risk: `漏診、轉介延誤、族群偏差`, talk: `涉及診斷，屬醫療器材，須經食藥署取證；講者以自家公司的二級醫材申請經驗說明。` },
+      { title: `眼底影像篩檢／VeriSee`, oversight: `依核准用途與臨床流程`, risk: `漏診、轉介延誤、族群偏差`, talk: `涉及診斷，屬醫療器材，須經食藥署取證；講者以其公司的二級醫材申請經驗說明。` },
       { title: `健檢摘要／aiSumMed`, oversight: `摘要與健康管理輔助`, risk: `幻覺、錯誤風險解讀`, talk: `健檢風險提示、建議後續處置，由醫師輔助判斷；講者表示這類不一定需要醫材申請，仍依預定用途判斷。` },
       { title: `AI Agent 自主執行`, oversight: `例如自動下達臨床醫囑`, risk: `越權、不可逆行動、病人傷害`, talk: `AI agent 可自動執行一連串動作，風險依使用範圍與場景而不同，需要對應的規範。` }
     ];
 
     const GOV_MODES = {
       v2: {
-        header: `2.0：集中式資料湖（Centralized Data Lake）`,
+        header: `Web 2.0：集中式資料湖（Centralized Data Lake）`,
         summary: `講者比喻：資料像鎖在一個很完美的保險箱裡，儲存得很好，卻拿不出來或很難拿出來，無法被應用。`,
         rows: [
           [`資料樣貌`, `醫院、IoT 資料集中到資料湖，由機構保管。`],
@@ -1179,7 +1178,7 @@
         ]
       },
       v3: {
-        header: `3.0：我的數據，我做主（My Data, My Choice）`,
+        header: `Web 3.0：我的數據，我做主（My Data, My Choice）`,
         summary: `動態同意（dynamic consent）讓病人在每次使用前得到資訊，可選擇加入（opt-in）或退出（opt-out），增加病人對自身資料的控管權。`,
         rows: [
           [`資料樣貌`, `醫院數據、IoT、長照機構等資料以 GUID 去識別化串接（投影片稱 TwHealth Nexus 為以 GUID 為底層的亞洲 RWD 架構）。`],
@@ -1214,7 +1213,7 @@
         title: `③ AI 影響性研究中心（給付）`, chip: `全台 5 家`,
         role: `評估 AI 產品納入健保給付的潛力、評估智慧醫材的臨床效益與醫療經濟價值，與中央健保署協作。目標是補上 AI 醫材「取證後、給付前」的實證缺口。`,
         talk: `方法學包括 Controlled Before-After Trial、Cluster Randomized Controlled Trial 與 Step Wedge Pragmatic Controlled Trial；結合 5 大醫學中心建立共同 IRB 與資料標準，產出 HTA 報告作為健保給付決策的科學基礎。投影片的標語是：「我們不只驗證 AI 的準確度，更要實證 AI 帶來的醫療價值。」`,
-        list: `臺大醫院、臺北榮總、臺中榮總、成大醫院、三軍總醫院（各帶領聯盟醫院）。`
+        list: `台大醫院、臺北榮總、臺中榮總、成大醫院、三軍總醫院（各帶領聯盟醫院）。`
       }
     ];
 

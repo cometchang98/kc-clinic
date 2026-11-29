@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <meta name="description" content="凱程診所醫護版活動筆記：Professor Margaret McGill AM 於台灣基層糖尿病學會 115 年冬季會專題演講，從糖尿病教育到全人照護，討論基層照護中的健康社會決定因素（SDOH）。">
+  <title>從糖尿病教育到全人照護：國際觀點下的 SDOH 與基層照護｜凱程診所醫護版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Vitals */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b6470;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Derived semantic surface tints */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --chip-ok-bg: #e4f2ea;
+      --chip-alert-bg: #f9e8e7;
+      --chip-warn-bg: #fbf2e1;
+      --range-band-fill: rgba(46, 125, 79, 0.13);
+      --focus: #0f7c8a;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      margin-bottom: var(--space-sm);
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero & Metadata */
+    .hero-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--chip-warn-bg);
+      color: var(--on-surface);
+    }
+
+    /* Key Figure Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.5rem + 1.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-caption {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+    .figure-caption[data-status="ok"] { color: var(--secondary); font-weight: 600; }
+    .figure-caption[data-status="alert"] { color: var(--error); font-weight: 600; }
+
+    /* In-page Jump Navigation */
+    .toc-nav {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .toc-num {
+      color: var(--primary);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .section-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--card-border);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout strong {
+      color: var(--on-primary-container);
+    }
+
+    .callout-quote {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .callout-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Split Panels */
+    .interactive-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .selector-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .selector-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.9625rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .selector-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .selector-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      border-left-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--card-lift);
+    }
+    .selector-btn[data-tone="alert"][aria-pressed="true"] {
+      background: var(--chip-alert-bg);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+    .selector-btn[data-tone="ok"][aria-pressed="true"] {
+      background: var(--chip-ok-bg);
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .detail-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .detail-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .mini-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Segmented Toggle / Mode Switch */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-primary, .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-toggle[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-toggle[aria-pressed="false"] {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-toggle[aria-pressed="false"]:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.vitals-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .vitals-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .vitals-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .vitals-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Target Reference-Range Band SVG Wrapper */
+    .viz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .svg-frame {
+      width: 100%;
+      min-height: 220px;
+      display: block;
+    }
+
+    /* Gentle Inquiry Grid */
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .inquiry-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .inquiry-instead {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .inquiry-ask {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: var(--status-bar-width) solid var(--primary);
+    }
+
+    /* Checklist & Persistence */
+    .checklist-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-done {
+      background: var(--chip-ok-bg);
+      border-color: var(--tertiary);
+    }
+    .check-item.is-done .check-title {
+      color: var(--secondary);
+    }
+    .check-body {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .check-title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .check-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .note-field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .status-feedback {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    .btn-outline-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-outline-sm:hover {
+      background: var(--primary-container);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .interactive-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .section-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+      <div><a href="../../events.html" class="btn-outline-sm">← 活動訊息</a></div>
+
+      <!-- HERO -->
+      <header class="hero-block">
+        <div class="kicker">
+          <i data-lucide="stethoscope" width="16" height="16" aria-hidden="true"></i>
+          <span>台灣基層糖尿病學會 115 年冬季會 · 專題演講互動摘要</span>
+        </div>
+        <h1 class="title">從糖尿病教育到全人照護：國際觀點下的 SDOH 與基層照護</h1>
+        <p class="lede">
+          現代糖尿病醫療已走出單純第 1 型與第 2 型的二分法，迎來精準基因認知、新型藥物與先進科技；然而，為什麼有些病友能與疾病共處良好，另一些卻反覆惡化？這場國際交流演講指出：<strong>健康社會決定因素（Social Determinants of Health, SDOH）不只是公共衛生議題，而是診間每天都必須面對的臨床實踐。</strong>
+        </p>
+        <div class="meta-row">
+          <span class="chip" data-status="info">講者：Professor Margaret McGill AM</span>
+          <span class="chip" data-status="info">主持：蔡世澤董事長（糖尿病關懷基金會）</span>
+          <span class="chip">2026/11/29 09:20–09:50 · 高雄萬豪酒店</span>
+        </div>
+        <p class="figure-caption" style="margin-top:0;">
+          英文講題：<em>From Diabetes Education to Holistic Person Center Care: Addressing SDOH in Primary Diabetes Care</em>。投影片標題：<em>Addressing Social Determinants of Health (SDOH) in Primary Care</em>。講者現任 Royal Prince Alfred Hospital Diabetes Centre Associate Director，並為 University of Sydney Faculty of Medicine and Health Adjunct Associate Professor。
+        </p>
+
+        <!-- 3 Key Anchor Figures -->
+        <div class="card-grid" aria-label="演講關鍵實證數據">
+          <article class="status-card" data-status="alert">
+            <span class="figure-label">妊娠糖尿病食物不安全（邊緣＋低度）</span>
+            <div class="figure-value tabular">24%</div>
+            <p class="figure-caption" data-status="alert">RPA 孕期糖尿病（DIP）門診 QR 問卷（n=50，Harding AJ 等，Australasian Diabetes Congress 2024）：高度食物安全 76%、邊緣 16%、低度至極低度 8%。24% 為邊緣與低度（含極低度）合計，亦即感受到某種程度食物不安全的比例。</p>
+          </article>
+
+          <article class="status-card" data-status="info">
+            <span class="figure-label">臺灣無家者族群推估</span>
+            <div class="figure-value tabular">約 3,500 人</div>
+            <p class="figure-caption">根據 Global Taiwan Institute 2025 年 9 月估計，多數為年長單身男性。無家狀態會推升住院與死亡風險（Wiens K 等，<em>Lancet Diabetes Endocrinol</em> 2023;11:229-231，全死因 HR 1.45，95% CI 1.36–1.55），需轉採減害照護模式。</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <span class="figure-label">衛教單張建議可讀性標準</span>
+            <div class="figure-value tabular">10–11 歲</div>
+            <p class="figure-caption" data-status="ok">以小學高年級能讀懂的語言撰寫糖尿病衛教資訊，多數一般民眾才能真正理解並應用。</p>
+          </article>
+        </div>
+
+        <!-- Quick Chapter Landmarks -->
+        <nav class="toc-nav" aria-label="演講內容章節導覽">
+          <span class="figure-label">快速跳轉章節（完整內容依序展開於下方）</span>
+          <div class="toc-links">
+            <a class="toc-link" href="#sec-1"><span class="toc-num">01</span> 五大 SDOH 構面與生物學機轉</a>
+            <a class="toc-link" href="#sec-2"><span class="toc-num">02</span> 社經、勞動與無家者減害照護</a>
+            <a class="toc-link" href="#sec-3"><span class="toc-num">03</span> 解讀診間的非臨床紅旗徵兆</a>
+            <a class="toc-link" href="#sec-4"><span class="toc-num">04</span> 溫和問診六問與常規化篩檢</a>
+            <a class="toc-link" href="#sec-5"><span class="toc-num">05</span> 社會處方箋與閉環轉介</a>
+            <a class="toc-link" href="#sec-6"><span class="toc-num">06</span> 明日門診實踐檢核表</a>
+          </div>
+        </nav>
+      </header>
+
+      <!-- SECTION 01 -->
+      <section id="sec-1" class="narrative-section reveal-section">
+        <div class="section-header">
+          <span class="kicker">01 · SDOH 的定義與生物學證據</span>
+          <h2 class="section-title">社會處境會刻進生物學裡：為何光靠藥物與科技仍有人掉隊？</h2>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            講者在開場回顧了糖尿病醫學的長足進步：從基因影響、疾病異質性（heterogeneity）、非典型糖尿病的認識，到併發症下降與新藥問世，照護工具已不可同日而語。然而，主持人也點出第一線醫師最深的困惑——面對不同病友迥異的治療結果（outcomes），究竟是病人不夠努力、醫療團隊還不夠努力，還是受限於病人身處的政治、經濟與社會環境？
+          </p>
+          <p>
+            美國糖尿病學會（ADA）與歐洲糖尿病研究學會（EASD）如今皆已正式將 <strong>SDOH</strong> 納入臨床指引。研究更證實社會逆境不只影響就醫行為，還會直接<strong>加速生理老化（accelerated aging）</strong>，並透過「健康與疾病的發育起源（DOHaD）」影響下一代：例如飢荒期間母體營養不良，或懷孕前與孕期暴露於空氣污染（如中國相關研究所示），都會顯著損害後代胰島 β 細胞功能。
+          </p>
+        </div>
+
+        <!-- Interactive 1: 5 Domains Explorer -->
+        <div class="section-band">
+          <div>
+            <h3 class="subhead">互動探索：SDOH 五大核心構面如何左右糖尿病結局</h3>
+            <p class="figure-caption">點選左側任一構面，檢視演講指出的關鍵機制、臺澳現場差異與臨床盲點。</p>
+          </div>
+
+          <div class="interactive-split">
+            <div class="selector-list" role="group" aria-label="選擇 SDOH 構面">
+              <button type="button" class="selector-btn" id="dom-btn-0" aria-pressed="true" onclick="selectDomain(0)">
+                <span>01 · 經濟穩定性與勞動條件</span>
+                <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" id="dom-btn-1" aria-pressed="false" onclick="selectDomain(1)">
+                <span>02 · 鄰里環境與居住安全</span>
+                <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" id="dom-btn-2" aria-pressed="false" onclick="selectDomain(2)">
+                <span>03 · 教育可近性與健康識能</span>
+                <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" id="dom-btn-3" aria-pressed="false" onclick="selectDomain(3)">
+                <span>04 · 食物取得與營養品質</span>
+                <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" id="dom-btn-4" aria-pressed="false" onclick="selectDomain(4)">
+                <span>05 · 社會連結與醫療公平性</span>
+                <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="detail-panel" id="domain-detail" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 -->
+      <section id="sec-2" class="narrative-section reveal-section">
+        <div class="section-header">
+          <span class="kicker">02 · 社經結構、勞動與居住脆弱族群</span>
+          <h2 class="section-title">臺澳社經數據的對照，與無家者所需的「減害導向」臨床策略</h2>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            講者分享了一個耐人尋味的跨國對比：在臺灣的統計數據中，<strong>較高社經地位族群的糖尿病診斷率反而較高（約 2.6 倍）</strong>；然而在澳洲與多數國家，即使擁有全民健康保險，仍是<strong>最低社經五分位（lowest socioeconomic quintile）族群承受最高的糖尿病盛行率與死亡率</strong>。
+          </p>
+          <p>
+            在工作型態方面，<strong>工作不安全感（job insecurity）</strong>越高、糖尿病發生率越高（OR 1.19）；<strong>輪班工作（shift work）</strong>顯著增加男性罹患糖尿病的風險（OR 1.37）；<strong>失業</strong>則同時提高糖尿病前期（OR 1.58）與第 2 型糖尿病（OR 1.72）風險。值得注意的是，<strong>長工時與糖尿病的關聯主要出現在低社經地位勞工</strong>，在高社經專業族群中並不顯著（講者幽默表示：「所以醫師們還是可以繼續每天工作 12 小時」）。
+          </p>
+        </div>
+
+        <!-- Interactive 2: Harm Reduction vs Standard Care + HbA1c Range Band -->
+        <div class="section-band">
+          <div class="mode-bar" style="justify-content: space-between;">
+            <div>
+              <h3 class="subhead">策略切換：標準指引模式 vs. 無家者減害照護模式</h3>
+              <p class="figure-caption">針對流離失所、餐食不穩定與藥物易遭竊的病友，死守標準指引反而可能造成危險。</p>
+            </div>
+            <div class="mode-bar" role="group" aria-label="選擇照護模式">
+              <button type="button" class="btn-secondary btn-toggle" id="care-btn-standard" aria-pressed="false" onclick="setCareMode('standard')">標準疾病導向指引</button>
+              <button type="button" class="btn-secondary btn-toggle" id="care-btn-harm" aria-pressed="true" onclick="setCareMode('harm')">減害導向照護（推薦）</button>
+            </div>
+          </div>
+
+          <div class="interactive-split">
+            <!-- Vitals Treatment 5: Target / Reference-Range Band Visualization -->
+            <div class="viz-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <span class="figure-label">治療目標參考區間帶（HbA1c %）</span>
+                <span class="chip" id="hba1c-chip">減害寬容區間：約 8.0% 可接受</span>
+              </div>
+
+              <svg class="svg-frame" viewBox="0 0 420 200" role="img" aria-labelledby="svg-hba1c-title">
+                <title id="svg-hba1c-title">糖化血色素個人化目標參考區間圖</title>
+                <!-- Horizontal gridlines -->
+                <line x1="56" y1="35" x2="395" y2="35" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="56" y1="80" x2="395" y2="80" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="56" y1="125" x2="395" y2="125" stroke="var(--outline-variant)" stroke-width="1" />
+                <line x1="56" y1="165" x2="395" y2="165" stroke="var(--outline)" stroke-width="1" />
+
+                <!-- Y Axis labels (HbA1c %) -->
+                <text x="48" y="39" text-anchor="end" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">10%</text>
+                <text x="48" y="84" text-anchor="end" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">8%</text>
+                <text x="48" y="129" text-anchor="end" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">7%</text>
+                <text x="48" y="169" text-anchor="end" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-label)">5%</text>
+
+                <!-- Target Reference-Range Band (animated/toggled height) -->
+                <rect id="svg-range-band" x="56" y="72" width="339" height="53" fill="var(--range-band-fill)" rx="4" />
+
+                <!-- Dashed Target Line -->
+                <line id="svg-target-line" x1="56" y1="80" x2="395" y2="80" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="6 4" />
+                <text id="svg-target-label" x="390" y="73" text-anchor="end" font-size="12" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">減害彈性目標上限 8.0%</text>
+
+                <!-- Hypoglycemia Danger Floor -->
+                <rect x="56" y="142" width="339" height="23" fill="var(--chip-alert-bg)" opacity="0.7" />
+                <text x="64" y="158" font-size="11" font-weight="600" fill="var(--error)" font-family="var(--font-label)">食物不安全／飲酒情境：高度低血糖風險區</text>
+
+                <!-- Illustrative patient trajectory -->
+                <path id="svg-patient-path" d="M 85 48 L 160 58 L 235 66 L 310 77 L 370 82" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="85" cy="48" r="4" fill="var(--data-1)" />
+                <circle cx="160" cy="58" r="4" fill="var(--data-1)" />
+                <circle cx="235" cy="66" r="4" fill="var(--data-1)" />
+                <circle cx="310" cy="77" r="4" fill="var(--data-1)" />
+                <circle id="svg-latest-dot" cx="370" cy="82" r="6" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+                <text id="svg-latest-text" x="370" y="102" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-label)">優先避開低血糖並穩定銜接</text>
+              </svg>
+              <p class="figure-caption" id="care-mode-summary">
+                在資源極度匱乏與街頭環境下，將目標放寬至 8% 左右、簡化給藥並優先預防致命性低血糖，比強求 <7% 更安全且務實。
+              </p>
+            </div>
+
+            <!-- 5 Dimensions Table -->
+            <div class="table-wrap">
+              <table class="vitals-table" aria-label="照護策略對照表">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 32%;">臨床面向</th>
+                    <th scope="col" id="care-col-header">減害導向實踐重點</th>
+                  </tr>
+                </thead>
+                <tbody id="care-table-body">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Taiwan vs Australia Access & Literacy Table -->
+        <div class="prose-stack">
+          <h3 class="subhead">跨國視野：健康識能、空間環境與給付公平性的細微落差</h3>
+          <p>
+            除了經濟與住房，講者也點出「環境與資源可近性」對自我管理的決定性影響：
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="vitals-table">
+            <thead>
+              <tr>
+                <th scope="col">比較構面</th>
+                <th scope="col">臺灣觀察（講者現場見聞與數據）</th>
+                <th scope="col">澳洲經驗（講者臨床與研究）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>健康識能表現</strong></td>
+                <td>中文版歐洲健康識能調查顯示整體水準高於澳洲（34.4／50；Duong 等，<em>Asia Pac J Public Health</em> 2015），但<strong>「評估與理解健康資訊」</strong>仍是最弱環節，受教育與收入影響。</td>
+                <td>整體平均識能低於臺灣；因此強烈倡議將所有衛教單張改寫為 <strong>10–11 歲孩童</strong>可讀懂的文字。</td>
+              </tr>
+              <tr>
+                <td><strong>偏鄉與離島可近性</strong></td>
+                <td>衛福部分享以醫療直升機支援離島與偏鄉的作為，讓講者印象深刻。</td>
+                <td>國土幅員遼闊（臺灣可放進澳洲版圖多次），偏遠地區病友取得現代糖尿病照護極為困難。</td>
+              </tr>
+              <tr>
+                <td><strong>科技與新藥給付</strong></td>
+                <td>健保大幅降低基本就醫門檻，但部分進階自費藥物或器材仍有個人負擔差異。</td>
+                <td>政府給付第 1 型糖友 CGM，卻<strong>不給付胰島素幫浦</strong>，形成有私人保險才用得起 AID 系統的不公；GLP-1 受體相關療法往往需要可觀的自費支出。</td>
+              </tr>
+              <tr>
+                <td><strong>步行與綠地環境</strong></td>
+                <td>肯定臺北日式庭園、臺東中央公園、博物館周邊綠地與河濱步道，大幅提升長者外出意願。</td>
+                <td>強調若門外只有無樹蔭、無座椅、難以過馬路的車流大道，醫囑「多去散步」根本無法執行。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 03 -->
+      <section id="sec-3" class="narrative-section reveal-section">
+        <div class="section-header">
+          <span class="kicker">03 · 臨床判斷的視角轉換</span>
+          <h2 class="section-title">先別貼上「不配合」標籤：解讀門診裡的六個非臨床紅旗</h2>
+        </div>
+
+        <div class="callout">
+          <strong>講者的關鍵提醒：</strong>
+          <span>當病友帶著高糖化血色素走進診間，我們常下意識把問題歸因於「缺乏知識或動機」，隨即轉介衛教師或營養師。然而，許多控制不良的病友其實正承受著經濟困難、憂鬱、住房不穩、食物匱乏，或忙於照顧年邁父母而無暇顧及自己。</span>
+        </div>
+
+        <!-- Interactive 3: Red Flags Decoder -->
+        <div class="section-band">
+          <div>
+            <h3 class="subhead">互動診間案例：非臨床紅旗徵兆解碼器</h3>
+            <p class="figure-caption">點選左側常見的門診或住院異常訊號，對照傳統誤判與背後可能的 SDOH 真相。</p>
+          </div>
+
+          <div class="interactive-split">
+            <div class="selector-list" role="group" aria-label="選擇臨床紅旗徵兆">
+              <button type="button" class="selector-btn" data-tone="alert" id="flag-btn-0" aria-pressed="true" onclick="selectFlag(0)">
+                <span>反覆因酮酸中毒（DKA）或急症住院</span>
+                <i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="alert" id="flag-btn-1" aria-pressed="false" onclick="selectFlag(1)">
+                <span>理應有效的藥物，A1c 卻持續飆高</span>
+                <i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="alert" id="flag-btn-2" aria-pressed="false" onclick="selectFlag(2)">
+                <span>多次爽約未回診（Missed appointments）</span>
+                <i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="alert" id="flag-btn-3" aria-pressed="false" onclick="selectFlag(3)">
+                <span>反覆出現低血糖發作</span>
+                <i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="alert" id="flag-btn-4" aria-pressed="false" onclick="selectFlag(4)">
+                <span>難以操作或解讀連續血糖監測（CGM）</span>
+                <i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="alert" id="flag-btn-5" aria-pressed="false" onclick="selectFlag(5)">
+                <span>看診時低頭不語、顯得疏離，或獨居體弱</span>
+                <i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="detail-panel" id="flag-detail" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 -->
+      <section id="sec-4" class="narrative-section reveal-section">
+        <div class="section-header">
+          <span class="kicker">04 · 問診與常規篩檢實務</span>
+          <h2 class="section-title">用六句溫和的非批判性提問，搭配全面去標籤化的常規篩檢</h2>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            如何避免讓病友感到被審視或歧視？講者明確強調：<strong>千萬不要在候診室裡「挑選看起來有困難的人」才做篩檢</strong>。正確做法是建立<strong>全面標準化（universal & standardized）</strong>的篩檢流程，讓每位糖尿病友都接受同樣的評估，並將 <strong>SIREN 指標</strong>或《BMJ》2025 年 Kanny S 等發表的<strong>糖尿病健康社會決定因素指標（Diabetes Index for SDOH, DISDOH）</strong>直接嵌入電子病歷（EMR）系統。
+          </p>
+          <p>
+            而在面對面對話時，糖尿病衛教師與醫師可以暫時放下只盯著 HbA1c、藥丸劑量與運動分鐘數的習慣，改用溫和、不帶批判的口吻詢問以下六個問題：
+          </p>
+        </div>
+
+        <div class="inquiry-grid">
+          <article class="inquiry-card">
+            <span class="chip" data-status="info">01 · 用藥可負擔性</span>
+            <div class="inquiry-instead">取代單問：「藥有沒有按時吃？」</div>
+            <div class="inquiry-ask">「領藥上有沒有什麼困難？有沒有過因為手頭緊，而沒去拿處方藥的時候？」</div>
+            <p class="figure-caption">直接打開討論自費藥物或交通成本的空間，避免病友因羞愧而隱瞞停藥。</p>
+          </article>
+
+          <article class="inquiry-card">
+            <span class="chip" data-status="info">02 · 居住環境穩定度</span>
+            <div class="inquiry-instead">取代假設：「藥冰在冰箱就好。」</div>
+            <div class="inquiry-ask">「目前住的地方還好嗎、穩定嗎？最近需不需要經常搬家？」</div>
+            <p class="figure-caption">釐清是否具備安全保存胰島素與藥物的空間，以及是否面臨無家或迫遷壓力。</p>
+          </article>
+
+          <article class="inquiry-card">
+            <span class="chip" data-status="info">03 · 家庭食物安全</span>
+            <div class="inquiry-instead">取代單問：「有沒有照糖尿病飲食吃？」</div>
+            <div class="inquiry-ask">「家裡有足夠的健康食物嗎？有沒有過為了讓孩子吃飽，自己少吃一餐的情況？」</div>
+            <p class="figure-caption">先了解食物取得是否穩定，再談碳水化合物分配與飲食調整才具現實意義。</p>
+          </article>
+
+          <article class="inquiry-card">
+            <span class="chip" data-status="info">04 · 就醫交通門檻</span>
+            <div class="inquiry-instead">取代責備：「怎麼又沒有回診？」</div>
+            <div class="inquiry-ask">「來門診看病對你來說還算方便嗎，還是交通上其實很吃力？」</div>
+            <p class="figure-caption">辨識長者、偏鄉或行動不便者的交通障礙，及早銜接社區接駁或遠距支持。</p>
+          </article>
+
+          <article class="inquiry-card">
+            <span class="chip" data-status="info">05 · 真實活動與外出頻率</span>
+            <div class="inquiry-instead">取代單問：「你每天運動多久？」</div>
+            <div class="inquiry-ask">「你一週大概會離開家門幾次？」</div>
+            <p class="figure-caption">講者特別推薦的提問：回答往往揭露極高比例的居家孤立者，同時測出社區環境是否友善。</p>
+          </article>
+
+          <article class="inquiry-card">
+            <span class="chip" data-status="info">06 · 日常支持網絡</span>
+            <div class="inquiry-instead">取代孤立衛教：「這些事自己要記清楚。」</div>
+            <div class="inquiry-ask">「平時生活裡，是誰陪伴、支持你一起照顧糖尿病的？」</div>
+            <p class="figure-caption">盤點家庭與社區支持力，找出高孤立風險或肩負高壓照顧責任的病友。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 05 -->
+      <section id="sec-5" class="narrative-section reveal-section">
+        <div class="section-header">
+          <span class="kicker">05 · 社會處方箋與社區連結系統</span>
+          <h2 class="section-title">社會處方箋不是發一張傳單就好：以「閉環轉介」接住孤獨與斷裂</h2>
+        </div>
+
+        <div class="callout-quote">
+          <blockquote>「社會處方箋（Social Prescribing）是一種以人為本的整體性照護取向——它不把孤獨與斷裂視為需要『管理』的症狀，而是視為促成『連結』的訊號。」</blockquote>
+          <p class="figure-caption">講者亦提醒：若只是丟給病友一支社區團體電話或一張衛教單張，那張紙很快就會進垃圾桶；就像我們不會只塞一張低血糖衛教單而不當面說明一樣，社會處方必須做到<strong>「閉環轉介（closed-loop approach）」</strong>，由護理師或照護領航員（navigators）親自引介對接。</p>
+        </div>
+
+        <!-- Interactive 4: Social Prescribing Matcher -->
+        <div class="section-band">
+          <div>
+            <h3 class="subhead">互動工具：基層醫療「社會處方箋」即時配對模擬器</h3>
+            <p class="figure-caption">選擇病友目前的生活處境，產生對應的社區處方建議與澳洲新南威爾斯（Willoughby）模式般的閉環追蹤步驟。</p>
+          </div>
+
+          <div class="interactive-split">
+            <div class="selector-list" role="group" aria-label="選擇病友生活處境">
+              <button type="button" class="selector-btn" data-tone="ok" id="rx-btn-0" aria-pressed="true" onclick="selectRx(0)">
+                <span>高齡第 2 型糖友且生活孤立</span>
+                <i data-lucide="users" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="ok" id="rx-btn-1" aria-pressed="false" onclick="selectRx(1)">
+                <span>行動能力受限、難單獨運動</span>
+                <i data-lucide="accessibility" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="ok" id="rx-btn-2" aria-pressed="false" onclick="selectRx(2)">
+                <span>難以負擔健康食物與三餐</span>
+                <i data-lucide="utensils" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="ok" id="rx-btn-3" aria-pressed="false" onclick="selectRx(3)">
+                <span>感到孤立的年輕糖尿病友</span>
+                <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="ok" id="rx-btn-4" aria-pressed="false" onclick="selectRx(4)">
+                <span>多元文化背景或語言隔閡族群</span>
+                <i data-lucide="globe" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="ok" id="rx-btn-5" aria-pressed="false" onclick="selectRx(5)">
+                <span>失業或正處於經濟不穩狀態</span>
+                <i data-lucide="briefcase" width="18" height="18" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="selector-btn" data-tone="ok" id="rx-btn-6" aria-pressed="false" onclick="selectRx(6)">
+                <span>交通工具受限、難以到院回診</span>
+                <i data-lucide="bus" width="18" height="18" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="detail-panel" id="rx-detail" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06 -->
+      <section id="sec-6" class="narrative-section reveal-section">
+        <div class="section-header">
+          <span class="kicker">06 · 明日門診的行動挑戰</span>
+          <h2 class="section-title">糖尿病的預後，在診間之外被塑造的程度，不亞於診間之內</h2>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            演講最後向全體基層醫療同仁發出一個具體且立即可行的邀請：<strong>「明天當你開始看診時，請不要只問糖化血色素、血壓、白蛋白尿（ACR）和洗腎風險；也請問問病友食物是怎麼取得的、怎麼來醫院的、誰在生活裡支持他。」</strong>
+          </p>
+          <p>
+            就像澳洲皇家全科醫學院（RACGP）成立社會處方箋與 SDOH 興趣小組、建立按郵遞區號查詢在地食物／運動／心理／交通資源的數位名錄一樣，我們也能從明天每幾位病友開出一張社會處方箋、記錄進病歷並在下次回診追蹤成效開始。
+          </p>
+        </div>
+
+        <!-- Interactive 5: Persisted Clinic Action Checklist -->
+        <div class="section-band">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:var(--space-md); flex-wrap:wrap;">
+            <div>
+              <h3 class="subhead">臨床實踐檢核表：從下一場門診開始落實 SDOH</h3>
+              <p class="figure-caption">勾選您或團隊準備導入的行動；進度與備註會儲存在此瀏覽器本機，不會上傳到伺服器。</p>
+            </div>
+            <span class="chip" id="checklist-badge">已完成 0 / 5 項行動</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="checklist-progress"></div>
+          </div>
+
+          <div class="checklist-list" id="checklist-container">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="note-field-group">
+            <label class="field-label" for="local-resource-note">我的診所／服務區域「在地社區資源筆記」（例：鄰近社區共餐據點、免費接駁、公園健走隊）</label>
+            <input type="text" id="local-resource-note" class="text-input" placeholder="輸入您想盤點或連結的在地社區服務…" oninput="updateResourceNote(this.value)">
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
+            <span class="status-feedback" id="save-status" aria-live="polite">尚未記錄實踐項目，點擊上方清單即可開始。</span>
+            <button type="button" class="btn-secondary" id="reset-btn" onclick="handleResetChecklist(this)">重設檢核紀錄</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="source-footer">
+        <strong>資料來源與背景說明</strong>
+        <span>本頁整理自 Professor Margaret McGill AM 於台灣基層糖尿病學會 115 年冬季會「糖尿病照護的新典範：從社會決定因子到社會處方」（2026-11-29，高雄萬豪酒店）09:20–09:50 專題演講之現場錄音、投影片與對應脈絡。正式講題為「從糖尿病教育到全人照護：國際觀點下的 SDOH 與基層照護」（<em>From Diabetes Education to Holistic Person Center Care: Addressing SDOH in Primary Diabetes Care</em>）；投影片標題為 <em>Addressing Social Determinants of Health (SDOH) in Primary Care</em>。文中引用包括 ADA / EASD 共識指引、中文版歐洲健康識能調查（Duong 等，<em>Asia Pac J Public Health</em> 2015）、SIREN 社會風險篩檢指標、《BMJ》2025 年 Kanny S 等的 Diabetes Index for SDOH（DISDOH）、Harding AJ 等（Australasian Diabetes Congress 2024）RPA DIP 食物安全調查、Global Taiwan Institute（2025 年 9 月）無家者估計、Wiens K 等（<em>Lancet Diabetes Endocrinol</em> 2023;11:229-231）、El Tobgy 等（<em>Diabetologia</em> 2025），以及澳洲皇家全科醫學院（RACGP）社會處方箋倡議。</span>
+        <span><strong>活動主講：</strong>Professor Margaret McGill AM（Associate Director, Diabetes Centre, Royal Prince Alfred Hospital；University of Sydney Faculty of Medicine and Health Adjunct Associate Professor）　｜　<strong>主持：</strong>蔡世澤董事長（財團法人糖尿病關懷基金會）　｜　<strong>網頁製作：</strong>凱程診所 張凱傑醫師</span>
+        <span><strong>AI 使用說明：</strong>本頁在整理與製作過程中使用 Gemini NotebookLM 等 AI 工具輔助，內容已經張凱傑醫師人工審閱完成。</span>
+        <span>本頁面為針對 2026-11-29 該場專題演講所製作之筆記，供基層醫護團隊教育與臨床作業導引參考，不能取代當面診療、最新指引或各國藥品給付規定。</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // ── Data grounded strictly in the lecture transcript ────────────────────────
+    const SDOH_DOMAINS = [
+      {
+        title: `01 · 經濟穩定性與勞動條件（Economic Stability）`,
+        tag: `藥費負擔 · 輪班 · 失業與長工時`,
+        mechanism: `經濟不穩定會直接影響病友是否能持續取得藥物與自我照護工具。同時，工作不安全感（OR 1.19）、失業（糖尿病前期 OR 1.58、第 2 型糖尿病 OR 1.72）、輪班工作（OR 1.37，尤其在男性顯著提高發病率）與低社經族群的長工時，均透過慢性壓力荷爾蒙與作息紊亂推升糖尿病風險。`,
+        context: `臺灣數據顯示高社經族群診斷率較高（約 2.6 倍），而澳洲等國即使有全民健保，仍是最低社經五分位者承受最高發病率與死亡率。`,
+        clinicalTip: `主動確認病友是否曾因手頭緊而未領藥，而非假設病人不配合。`
+      },
+      {
+        title: `02 · 鄰里與建成環境（Neighborhood & Built Environment）`,
+        tag: `居住安全 · 公園綠地 · 空氣污染`,
+        mechanism: `若住家門外是缺乏樹蔭、座椅與安全人行道的繁忙馬路，醫囑「去散步運動」便難以落實。此外，母體在孕前與孕期暴露於空氣污染，已於研究中被證實會顯著損害後代胰島 β 細胞功能；無家者則因缺乏安全儲藥空間導致藥物遭竊與極高住院死亡率。`,
+        context: `講者盛讚臺灣（如臺北日式庭園、臺東中央公園、博物館周邊綠地與河濱步道）提供了極為友善的步行與休憩綠地。`,
+        clinicalTip: `問「一週出門幾次」，並協助行動或環境受限者尋找安全的社區運動空間。`
+      },
+      {
+        title: `03 · 教育可近性與健康識能（Education & Health Literacy）`,
+        tag: `資訊判讀力 · 數位健康識能 · 衛教難度`,
+        mechanism: `教育程度與收入會直接決定個人讀懂、評估並做出健康決策的能力。許多糖尿病衛教單張寫得過於艱深，使低識能或數位健康識能不足的病友在面對連續血糖監測（CGM）或複雜醫囑時無所適從。`,
+        context: `中文版歐洲健康識能調查顯示臺灣整體識能高於澳洲（34.4／50；Duong 等，2015），但「評估並理解健康資訊（evaluating and making sense of health information）」是最弱的一環。`,
+        clinicalTip: `把衛教素材改寫為「10–11 歲孩童」都能看懂的程度，並以實作確認理解。`
+      },
+      {
+        title: `04 · 食物取得與營養品質（Food Access & Nutrition Quality）`,
+        tag: `食物不安全 · 品質落差 · 妊娠糖尿病`,
+        mechanism: `關鍵不只是「吃多少」，更是「能取得什麼品質的食物」。經濟拮据者往往只能選擇廉價高糖高熱量食物，導致 A1c 升高；或因餐食時有時無，在使用胰島素或促胰島素分泌劑時反覆引發危險的低血糖。飢荒與營養不良亦透過 DOHaD 跨代影響胎兒代謝健康。`,
+        context: `RPA 孕期糖尿病（DIP）門診 QR 問卷（n=50，Harding AJ 等，ADC 2024）顯示：高度食物安全 76%、邊緣 16%、低度至極低度 8%；邊緣與低度合計 24% 的孕婦感受到某種程度的食物不安全。`,
+        clinicalTip: `詢問家中健康食物是否足夠、是否曾為了讓孩子吃飽而自己餓肚子，必要時連結食物援助與社區菜園。`
+      },
+      {
+        title: `05 · 社會脈絡與醫療可近性（Social Context & Healthcare Access）`,
+        tag: `孤獨感 · 偏鄉離島 · 科技與藥物給付落差`,
+        mechanism: `現代人長時間獨居滑手機、與人際斷裂，會削弱慢性病自我管理動機，甚至造成反覆住院以尋求照護與三餐。在醫療體系端，偏鄉地理隔閡與昂貴新藥／科技（如胰島素幫浦、部分腸泌素藥物）的給付落差，讓最需要的族群反而被排除在最佳治療之外。`,
+        context: `臺灣透過醫療直升機克服離島就醫障礙；澳洲雖給付第 1 型糖友 CGM 卻未給付幫浦，且 GLP-1 受體相關療法往往需要可觀的自費支出，造成保險與財富落差。`,
+        clinicalTip: `盤點病友的家庭支持者與就醫交通方式，並以「社會處方箋」主動協助建立同儕與社區連結。`
+      }
+    ];
+
+    const CARE_MODES = {
+      standard: {
+        chip: `標準指引區間：目標 < 7.0%`,
+        colHeader: `標準疾病導向照護（Disease-Centric）`,
+        summary: `適用於居住穩定、飲食規律且能安全保存與取得藥物的多數門診病友，致力於將 HbA1c 控制在 7% 以下以降低長期併發症。`,
+        bandY: 112,
+        bandH: 30,
+        lineY: 125,
+        lineLabel: `標準指引目標線 < 7.0%`,
+        pathD: `M 85 60 L 160 76 L 235 94 L 310 112 L 370 122`,
+        dotY: 122,
+        dotText: `穩定達標 < 7.0%（前提：飲食與儲藥穩定）`,
+        rows: [
+          [`糖化血色素（HbA1c）目標`, `一般成人建議控制在 <strong>< 7.0%</strong>，嚴格預防微血管與大血管併發症。`],
+          [`用藥與給藥頻率`, `依循階梯式治療指引，可包含需搭配固定三餐時間的藥物或每日多次注射。`],
+          [`低血糖與飲食假設`, `假設病友每天能規律進食三餐，並能在低血糖時即時取得糖分補充。`],
+          [`藥物保存條件`, `假設家中具備穩定存放胰島素與血糖機的環境，不易遺失或損壞。`],
+          [`診療議程設定`, `以醫師與臨床指引設定的各項生化指標達標為優先順序。`]
+        ]
+      },
+      harm: {
+        chip: `減害寬容區間：約 8.0% 可接受`,
+        colHeader: `無家者減害導向實踐（Harm Reduction）`,
+        summary: `在資源極度匱乏與街頭環境下，將目標放寬至 8% 左右、簡化給藥並優先預防致命性低血糖，比強求 <7% 更安全且務實。`,
+        bandY: 72,
+        bandH: 53,
+        lineY: 80,
+        lineLabel: `減害彈性目標上限 8.0%`,
+        pathD: `M 85 48 L 160 58 L 235 66 L 310 77 L 370 82`,
+        dotY: 82,
+        dotText: `優先避開低血糖並穩定銜接`,
+        rows: [
+          [`糖化血色素（HbA1c）目標`, `適度放寬目標——在無家者身上，<strong>約 8.0% 是可以接受的目標</strong>（El Tobgy 等，<em>Diabetologia</em> 2025），避免過度追求 <7% 帶來危險。`],
+          [`用藥與給藥頻率`, `<strong>極簡化給藥頻率</strong>，並刻意避開必須嚴格配合固定進餐時間的藥物。`],
+          [`低血糖與飲食假設`, `在食物取得不穩與可能合併飲酒的環境下，<strong>將預防低血糖列為最高優先</strong>，避開易致低血糖藥物。`],
+          [`藥物保存條件`, `理解街頭財物容易遭竊的事實——病友 A1c 飆高可能只是因為<strong>胰島素或藥物被偷了</strong>，而非拒絕治療。`],
+          [`診療議程設定`, `<strong>依病人當下的生活條件設定議程</strong>，不要求病人做到現實中根本無法執行的醫囑。`]
+        ]
+      }
+    };
+
+    const RED_FLAGS = [
+      {
+        signal: `反覆因酮酸中毒（DKA）或急症住院`,
+        misconception: `醫療團隊常以為是年輕病人叛逆、故意不打胰島素，或單純缺乏急性期衛教知識。`,
+        sdohTruth: `可能源於<strong>極度社會孤立或家庭暴力</strong>。講者在澳洲觀察到，有些年輕病友讓自己陷入 DKA 是為了暫時逃離家中的暴力環境；對獨居者而言，醫院有護理師關心、一天供應三餐，反而比獨自待在家裡溫暖安全。`,
+        action: `建立信任對話，溫和探詢居家安全與孤立感，並透過護理師／社工連結庇護或社會支持資源。`
+      },
+      {
+        signal: `理應有效的處方藥物，HbA1c 卻持續居高不下`,
+        misconception: `懷疑病人沒有依醫囑服藥、偷吃甜食，或立刻開立轉介衛教師與營養師的單子。`,
+        sdohTruth: `背後常見三大現實困境：<strong>食物不安全</strong>（只能買便宜高糖高澱粉食物）、<strong>無法負擔藥費</strong>未領藥，或是無家／合住者<strong>藥物與胰島素遭竊</strong>，也可能是忙於照顧失能長輩而無暇顧及自身。`,
+        action: `先停下說教，直接盤點食物取得、藥費負擔與家庭照顧壓力，再調整可執行的治療計畫。`
+      },
+      {
+        signal: `多次爽約未回診（Multiple missed appointments）`,
+        misconception: `把病人歸類為「不重視自己健康」或「依從性差（non-compliant）」。`,
+        sdohTruth: `往往代表<strong>交通可近性障礙</strong>（偏鄉、無車、行動不便無人接送）、工作請假困難（低薪論件計酬或輪班），或因經濟窘迫擔心自費項目而逃避就醫。`,
+        action: `詢問到院交通是否吃力，連結社區免費接駁服務，並協調彈性的回診或電話／護理師追蹤。`
+      },
+      {
+        signal: `反覆出現低血糖發作`,
+        misconception: `單純認定病人自己算錯劑量、沒照衛教時間吃點心。`,
+        sdohTruth: `高度指向<strong>三餐極度不規律與食物匱乏</strong>——有時候找得到食物吃、有時候完全沒有下一餐，卻仍照固定劑量用藥，導致低血糖反覆發生。`,
+        action: `立即簡化或更換低風險藥物、避開強依賴餐時的降血糖藥，並轉介食物救助或社區共餐資源。`
+      },
+      {
+        signal: `無法順利操作或管理連續血糖監測（CGM）`,
+        misconception: `以為病人對科技排斥或懶得學習新工具。`,
+        sdohTruth: `反映出<strong>健康識能或數位健康識能（digital health literacy）不足</strong>。高階科技若缺乏易懂教學與支持，反而會擴大健康不平等。`,
+        action: `以 10–11 歲可讀懂的圖示步驟重新引導，並評估是否有家人或社區護理資源可協助判讀。`
+      },
+      {
+        signal: `看診時低頭沉默、顯得無聊不互動，或獨居與衰弱`,
+        misconception: `認為病人對治療漠不關心、態度冷淡。`,
+        sdohTruth: `這是<strong>憂鬱、心理耗竭、認知衰弱或嚴重社會孤立</strong>的強烈非語言訊號。獨居與衰弱長者在自我管理上風險極高，極容易在門診縫隙中被漏接。`,
+        action: `放慢問診節奏，詢問「誰平時陪你照顧糖尿病」與「一週出門幾次」，優先評估心理與社交處方。`
+      }
+    ];
+
+    const SOCIAL_RX_CASES = [
+      {
+        profile: `高齡第 2 型糖友且生活孤立`,
+        rxTitle: `社區連結型社會處方`,
+        prescriptions: [`社區共餐聚會（Community lunches）`, `鄰里銀髮社交團體`, `社區公園健走小組（Walking groups）`],
+        closedLoop: `由診所護理師或照護領航員（Navigator）親自致電社區據點確認時段，協助病友報名並預約第一次陪同或報到，寫入電子病歷。`,
+        followUp: `下次回診追蹤「一週出門次數是否增加」與情緒、飲食規律度變化。`
+      },
+      {
+        profile: `行動能力受限、難單獨運動`,
+        rxTitle: `支持性安全體能處方`,
+        prescriptions: [`專業人員帶領的支持性運動課程（Supported exercise program）`, `椅上肌力或水中有氧團體`],
+        closedLoop: `避免僅口頭建議「多動」，由團隊查詢鄰近無障礙設施名錄，協助完成轉介聯繫並確認安全交通動線。`,
+        followUp: `追蹤實際參與頻率與關節負荷，並檢視血糖穩定度是否改善。`
+      },
+      {
+        profile: `難以負擔健康食物與三餐`,
+        rxTitle: `食物安全與營養賦能處方`,
+        prescriptions: [`在地食物銀行／食物救助計畫（Food relief programs）`, `社區菜園（Community gardens）`, `平價健康烹飪實作班`],
+        closedLoop: `不讓病友帶著羞愧感自行摸索，由照護人員主動對接社福或食物援助窗口，同時檢視現行降血糖藥是否需防低血糖調整。`,
+        followUp: `回診確認三餐取得是否穩定、低血糖事件是否歸零。`
+      },
+      {
+        profile: `感到孤立的年輕糖尿病友`,
+        rxTitle: `同儕支持與認同處方`,
+        prescriptions: [`年輕糖友同儕支持團體（Peer support group）`, `線下實體社群與校園／職場互助網絡`],
+        closedLoop: `幫助長期只透過手機或電腦接觸資訊的年輕病友，透過具體活動或資深糖友引薦，跨出面對面連結的第一步。`,
+        followUp: `評估病恥感與疾病倦怠（diabetes distress）是否減輕。`
+      },
+      {
+        profile: `多元文化背景或語言隔閡族群`,
+        rxTitle: `文化共融社群處方`,
+        prescriptions: [`同語言或相近文化背景之社區團體`, `符合其飲食文化與 10–11 歲可讀性標準之多語圖文衛教`],
+        closedLoop: `由具文化敏感度之個案管理師或通譯資源協助引薦至在地同鄉會或文化社群，確保資訊真正被理解。`,
+        followUp: `確認病友能否清楚說出自我照護要點並持續參與社群。`
+      },
+      {
+        profile: `失業或正處於經濟不穩狀態`,
+        rxTitle: `就業與經濟支持處方`,
+        prescriptions: [`職業訓練與就業輔導諮詢（Employment counseling）`, `醫療費用減免或社福補助申請對接`],
+        closedLoop: `考量失業同時推升糖尿病前期與第 2 型糖尿病風險，與社工端建立雙向轉介，並先行調整為低負擔的用藥組合。`,
+        followUp: `追蹤藥費負擔壓力是否緩解、是否有穩定領藥。`
+      },
+      {
+        profile: `交通工具受限、難以到院回診`,
+        rxTitle: `社區無障礙移動處方`,
+        prescriptions: [`社區免費或低價復康／愛心接駁服務（Community transport）`, `鄰近基層診所就近領藥協調`],
+        closedLoop: `依病友居住行政區查詢在地交通資源名錄，由護理師協助初次預約登記，消弭因交通失約的斷裂。`,
+        followUp: `追蹤準時回診率與就醫過程的身心負擔。`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `act-1`,
+        title: `明日門診實踐：詢問食物取得、交通與社會支持`,
+        desc: `在常規測量 HbA1c、血壓與尿液白蛋白（ACR）之外，主動溫和詢問病友「怎麼取得食物」、「怎麼來醫院」與「誰在旁支持」。`
+      },
+      {
+        id: `act-2`,
+        title: `開立至少一份「社會處方箋」並寫入病歷追蹤`,
+        desc: `針對孤立或資源匱乏的病友，明確開立一項社區連結處方，記錄於病歷中並於下次回診檢視成效。`
+      },
+      {
+        id: `act-3`,
+        title: `盤點診所周邊的在地社區資源名錄`,
+        desc: `仿效新南威爾斯（Willoughby）分區名錄概念，整理服務區域內的共餐據點、運動團體、食物救助、心理支持與社區接駁。`
+      },
+      {
+        id: `act-4`,
+        title: `推動「常規化、不挑人」的 SDOH 標準篩檢`,
+        desc: `避免在候診室憑外觀挑人篩檢；研議將 SIREN 或《BMJ》2025 年 Kanny S 等的 Diabetes Index for SDOH（DISDOH）嵌入所有病友的標準評估流程。`
+      },
+      {
+        id: `act-5`,
+        title: `以「10–11 歲可讀性」檢視現有衛教單張`,
+        desc: `拿一份診所最常用的糖尿病衛教單張請小學高年級孩童閱讀，將難懂的專有名詞轉化為真正能消化的日常語言。`
+      }
+    ];
+
+    // ── App State ───────────────────────────────────────────────────────────────
+    let appState = {
+      checkedIds: [],
+      resourceNote: ``
+    };
+    let currentDomain = 0;
+    let currentCareMode = `harm`;
+    let currentFlag = 0;
+    let currentRx = 0;
+
+    // ── Render Functions ────────────────────────────────────────────────────────
+    function selectDomain(idx) {
+      currentDomain = idx;
+      for (let i = 0; i < SDOH_DOMAINS.length; i++) {
+        const btn = document.getElementById(`dom-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      const d = SDOH_DOMAINS[idx];
+      const panel = document.getElementById(`domain-detail`);
+      if (!panel || !d) return;
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); flex-wrap:wrap;">
+          <h4 class="subhead">${d.title}</h4>
+          <span class="chip" data-status="info">${d.tag}</span>
+        </div>
+        <p>${d.mechanism}</p>
+        <div class="detail-grid-2">
+          <div class="mini-box">
+            <span class="figure-label">臺澳現場對照</span>
+            <p class="figure-caption" style="color:var(--on-surface);">${d.context}</p>
+          </div>
+          <div class="mini-box" style="border-left: var(--status-bar-width) solid var(--tertiary);">
+            <span class="figure-label">基層門診切入點</span>
+            <p class="figure-caption" style="color:var(--secondary); font-weight:600;">${d.clinicalTip}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function setCareMode(mode) {
+      currentCareMode = mode;
+      const data = CARE_MODES[mode];
+      if (!data) return;
+
+      const btnStd = document.getElementById(`care-btn-standard`);
+      const btnHarm = document.getElementById(`care-btn-harm`);
+      if (btnStd) btnStd.setAttribute(`aria-pressed`, mode === `standard` ? `true` : `false`);
+      if (btnHarm) btnHarm.setAttribute(`aria-pressed`, mode === `harm` ? `true` : `false`);
+
+      const chip = document.getElementById(`hba1c-chip`);
+      if (chip) {
+        chip.textContent = data.chip;
+        chip.setAttribute(`data-status`, mode === `harm` ? `warn` : `info`);
+      }
+
+      const summary = document.getElementById(`care-mode-summary`);
+      if (summary) summary.textContent = data.summary;
+
+      const colHeader = document.getElementById(`care-col-header`);
+      if (colHeader) colHeader.textContent = data.colHeader;
+
+      // Update SVG Target Reference-Range Band
+      const band = document.getElementById(`svg-range-band`);
+      const line = document.getElementById(`svg-target-line`);
+      const tLabel = document.getElementById(`svg-target-label`);
+      const path = document.getElementById(`svg-patient-path`);
+      const dot = document.getElementById(`svg-latest-dot`);
+      const dText = document.getElementById(`svg-latest-text`);
+
+      if (band) {
+        band.setAttribute(`y`, String(data.bandY));
+        band.setAttribute(`height`, String(data.bandH));
+      }
+      if (line) {
+        line.setAttribute(`y1`, String(data.lineY));
+        line.setAttribute(`y2`, String(data.lineY));
+      }
+      if (tLabel) {
+        tLabel.setAttribute(`y`, String(data.lineY - 7));
+        tLabel.textContent = data.lineLabel;
+      }
+      if (path) path.setAttribute(`d`, data.pathD);
+      if (dot) dot.setAttribute(`cy`, String(data.dotY));
+      if (dText) {
+        dText.setAttribute(`y`, String(data.dotY + 20));
+        dText.textContent = data.dotText;
+      }
+
+      const tbody = document.getElementById(`care-table-body`);
+      if (tbody) {
+        tbody.innerHTML = data.rows.map(function (row) {
+          return `<tr><td><strong>${row[0]}</strong></td><td>${row[1]}</td></tr>`;
+        }).join(``);
+      }
+    }
+
+    function selectFlag(idx) {
+      currentFlag = idx;
+      for (let i = 0; i < RED_FLAGS.length; i++) {
+        const btn = document.getElementById(`flag-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      const f = RED_FLAGS[idx];
+      const panel = document.getElementById(`flag-detail`);
+      if (!panel || !f) return;
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); flex-wrap:wrap;">
+          <h4 class="subhead">${f.signal}</h4>
+          <span class="chip" data-status="alert">非臨床紅旗徵兆</span>
+        </div>
+        <div class="mini-box">
+          <span class="figure-label">常見的臨床誤判</span>
+          <p class="figure-caption" style="color:var(--on-surface);">${f.misconception}</p>
+        </div>
+        <div class="mini-box" style="background: var(--chip-alert-bg);">
+          <span class="figure-label" style="color:var(--error);">背後可能的 SDOH 真相</span>
+          <p class="figure-caption" style="color:var(--on-surface);">${f.sdohTruth}</p>
+        </div>
+        <div class="mini-box" style="border-left: var(--status-bar-width) solid var(--primary);">
+          <span class="figure-label">建議臨床行動</span>
+          <p class="figure-caption" style="color:var(--on-primary-container); font-weight:600;">${f.action}</p>
+        </div>
+      `;
+    }
+
+    function selectRx(idx) {
+      currentRx = idx;
+      for (let i = 0; i < SOCIAL_RX_CASES.length; i++) {
+        const btn = document.getElementById(`rx-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      const rx = SOCIAL_RX_CASES[idx];
+      const panel = document.getElementById(`rx-detail`);
+      if (!panel || !rx) return;
+      const listHtml = rx.prescriptions.map(function (item) {
+        return `<li style="margin-bottom: var(--space-xs);">${item}</li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); flex-wrap:wrap;">
+          <div>
+            <span class="figure-label">對象情境：${rx.profile}</span>
+            <h4 class="subhead" style="margin-top:var(--space-xs);">${rx.rxTitle}</h4>
+          </div>
+          <span class="chip">閉環社會處方</span>
+        </div>
+        <div class="mini-box" style="border-left: var(--status-bar-width) solid var(--tertiary);">
+          <span class="figure-label">建議連結資源與社區處方</span>
+          <ul style="margin: var(--space-xs) 0 0; padding-left: 1.25rem; color: var(--on-surface);">
+            ${listHtml}
+          </ul>
+        </div>
+        <div class="detail-grid-2">
+          <div class="mini-box">
+            <span class="figure-label">閉環轉介執行（護理師／領航員）</span>
+            <p class="figure-caption" style="color:var(--on-surface);">${rx.closedLoop}</p>
+          </div>
+          <div class="mini-box">
+            <span class="figure-label">下次回診評估重點</span>
+            <p class="figure-caption" style="color:var(--secondary); font-weight:600;">${rx.followUp}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+        const checked = appState.checkedIds.indexOf(item.id) !== -1;
+        return `
+          <label class="check-item ${checked ? `is-done` : ``}" for="chk-${item.id}">
+            <input type="checkbox" id="chk-${item.id}" ${checked ? `checked` : ``} onchange="toggleAction('${item.id}')">
+            <span class="check-body">
+              <span class="check-title">${item.title}</span>
+              <span class="check-desc">${item.desc}</span>
+            </span>
+          </label>
+        `;
+      }).join(``);
+
+      const count = appState.checkedIds.length;
+      const total = CHECKLIST_ITEMS.length;
+      const badge = document.getElementById(`checklist-badge`);
+      if (badge) badge.textContent = `已完成 ${count} / ${total} 項行動`;
+
+      const fill = document.getElementById(`checklist-progress`);
+      if (fill) fill.style.width = `${Math.round((count / total) * 100)}%`;
+
+      const noteEl = document.getElementById(`local-resource-note`);
+      if (noteEl && noteEl.value !== appState.resourceNote) {
+        noteEl.value = appState.resourceNote || ``;
+      }
+    }
+
+    const LOCAL_STATE_KEY = `kc-clinic-events-pro-sdoh-checklist`;
+
+    function persistState(messageText) {
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl && messageText) statusEl.textContent = messageText;
+      try {
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify({
+          checkedIds: appState.checkedIds,
+          resourceNote: appState.resourceNote
+        }));
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `目前無法寫入這個瀏覽器的本機儲存，變更僅暫存於本頁畫面。`;
+      }
+    }
+
+    function toggleAction(id) {
+      const pos = appState.checkedIds.indexOf(id);
+      if (pos === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(pos, 1);
+      }
+      renderChecklist();
+      const resetBtn = document.getElementById(`reset-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `重設檢核紀錄`;
+      }
+      persistState(`已更新並儲存您的門診行動進度（${appState.checkedIds.length}/${CHECKLIST_ITEMS.length}）。`);
+    }
+
+    function updateResourceNote(val) {
+      appState.resourceNote = val;
+      persistState(`已儲存您的在地社區資源筆記。`);
+    }
+
+    function handleResetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重設`;
+        const statusEl = document.getElementById(`save-status`);
+        if (statusEl) statusEl.textContent = `請再次點擊「重設檢核紀錄」以清空已勾選項目與筆記。`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設檢核紀錄`;
+      appState = { checkedIds: [], resourceNote: `` };
+      const noteEl = document.getElementById(`local-resource-note`);
+      if (noteEl) noteEl.value = ``;
+      renderChecklist();
+      persistState(`已重設門診行動檢核紀錄。`);
+    }
+
+    // ── Scroll Reveal Observer (once per section) ───────────────────────────────
+    function initRevealObserver() {
+      const els = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add(`is-visible`);
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    // ── Initialization ──────────────────────────────────────────────────────────
+    async function initApp() {
+      selectDomain(0);
+      setCareMode(`harm`);
+      selectFlag(0);
+      selectRx(0);
+
+      try {
+        const raw = localStorage.getItem(LOCAL_STATE_KEY);
+        const saved = raw ? JSON.parse(raw) : null;
+        if (saved && typeof saved === `object`) {
+          if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+          if (typeof saved.resourceNote === `string`) appState.resourceNote = saved.resourceNote;
+          const statusEl = document.getElementById(`save-status`);
+          if (statusEl && (appState.checkedIds.length > 0 || appState.resourceNote)) {
+            statusEl.textContent = `已載入您上次儲存在這個瀏覽器的門診實踐紀錄。`;
+          }
+        }
+      } catch (err) {
+        // Safe fallback if localStorage is unavailable
+      }
+
+      renderChecklist();
+      initRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

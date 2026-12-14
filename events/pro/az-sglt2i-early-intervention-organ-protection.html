@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>從控糖走向器官保護：基層醫師為何要更早介入 SGLT2i</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Noto Sans TC included for Traditional Chinese per design foundation) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* 3. Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-bg: #fff6e5;
+      --focus: #0f7c8a;
+
+      /* Narrative type scale tuned for Traditional Chinese readability */
+      --display-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background: var(--background);
+      border-top: var(--top-bar);
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      display: inline-block;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: 1.1em;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .section-head {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Hero & Navigation */
+    .hero {
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .meta-item strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Section wash wrapper */
+    .band-wash {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+    }
+
+    /* Vitals Status Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .status-card[data-status="ok"] .metric-caption { color: var(--secondary); }
+    .status-card[data-status="alert"] .metric-caption { color: var(--error); }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 12%, var(--background));
+      color: var(--error);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      color: var(--on-primary-container);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+    }
+
+    /* Collapsible details */
+    details {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    summary {
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "展開";
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+    details[open] summary::after {
+      content: "收合";
+    }
+    .details-body {
+      padding: 0 var(--space-lg) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    /* Interactive Chart Panel */
+    .chart-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+    .chart-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Eligibility Checker Form */
+    .checker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .form-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field input[type="number"],
+    .field select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      width: 100%;
+    }
+    .field select {
+      padding-right: var(--space-xl);
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--primary);
+      outline: 2px solid color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+    }
+    .checkbox-field input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .result-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .check-list li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    /* Case Comparison Layout */
+    .case-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .case-pill-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .case-pill-btn[aria-pressed="true"] {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      border-left-color: var(--primary);
+    }
+
+    /* SDM Cards */
+    .sdm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sdm-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .sdm-quote {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+
+    /* Action Checklist */
+    .checklist-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .action-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .action-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .action-item.done {
+      background: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+      border-color: color-mix(in srgb, var(--tertiary) 40%, var(--outline-variant));
+    }
+    .action-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .action-item label {
+      cursor: pointer;
+      display: block;
+      width: 100%;
+    }
+    .action-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .action-item.done .action-title {
+      color: var(--secondary);
+    }
+    .action-sub {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .notes-box {
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .notes-box label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+    .notes-box textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      background: var(--background);
+      resize: vertical;
+    }
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .site-footer ul {
+      padding-left: var(--space-lg);
+      margin: var(--space-xs) 0 var(--space-md);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .checker-grid {
+        grid-template-columns: 1fr;
+      }
+      .case-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .band-wash,
+      .chart-panel,
+      .form-panel,
+      .checklist-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .fade-in {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="hero">
+      <span class="kicker">基層醫療慢性腎臟病整合照護 · 互動演講講義</span>
+      <h1 class="title">從控糖走向器官保護：基層醫師為何要更早介入 SGLT2i</h1>
+      <p class="lede">
+        彙整 2026 年 12 月 13 日專題演講實錄與完整簡報精要，協助基層醫師快速掌握「腎利超前」治療趨勢、DAPA-CKD 關鍵實證、健保 114.07.24 給付檢核、Case A / B 真實追蹤與門診 SDM 溝通實務。
+      </p>
+      <div class="meta-strip">
+        <span class="meta-item"><strong>主講講師：</strong>張凱傑 醫師（凱程診所 / 家醫科）</span>
+        <span class="meta-item"><strong>開場引言：</strong>陳俊紅 理事長</span>
+        <span class="meta-item"><strong>核心藥物：</strong>Dapagliflozin (Forxiga) 10 mg QD</span>
+        <span class="meta-item"><strong>會議日期：</strong>2026 年 12 月 13 日</span>
+      </div>
+      <nav class="toc-bar" aria-label="講義章節目錄">
+        <a class="toc-link" href="#sec-paradigm">1. 治療典範轉移</a>
+        <a class="toc-link" href="#sec-evidence">2. 臨床實證查詢</a>
+        <a class="toc-link" href="#sec-nhi">3. 健保規範與檢核器</a>
+        <a class="toc-link" href="#sec-cases">4. Case A / B 追蹤</a>
+        <a class="toc-link" href="#sec-sdm">5. 門診 SDM 話術</a>
+        <a class="toc-link" href="#sec-action">6. 課後行動檢核</a>
+      </nav>
+
+      <details>
+        <summary>會議背景與開場重點：為何此時強調「腎利超前」？</summary>
+        <div class="details-body">
+          <p>
+            陳俊紅理事長於開場指出，政府近年持續賦能基層診所（並預告來年慢性病整合照護制度將有大幅調整），期許基層成為病患一輩子的健康夥伴，在診所端完成整合性的慢性病照顧。面對心臟、代謝與腎臟共病，不能等到病人出現嚴重蛋白尿才啟動保護藥物，而應在疾病早期即評估介入 SGLT2i，真正落實「腎利超前」。
+          </p>
+        </div>
+      </details>
+    </header>
+
+    <!-- Section 1 -->
+    <section id="sec-paradigm" class="band-wash fade-in">
+      <div class="section-head">
+        <span class="section-eyebrow">01 · 流行病學與治療目標升級</span>
+        <h2>每 8 位台灣成人就有 1 位受 CKD 威脅，治療目標已推進至「積極終止腎功能衰退」</h2>
+      </div>
+      <p>
+        預估 2027 年台灣 CKD 盛行率將高達 12%（約 300 萬人），且到了 2040 年 CKD 預計成為全球前五大死因。對慢性腎臟病患而言，<strong>進入洗腎前的心血管與全因死亡風險往往高於洗腎本身</strong>。2024 KDIGO 指引已將治療視角從過去單純「延緩洗腎」，推進為結合多重機轉藥物、爭取讓 eGFR 下降速度趨近正常老化（每年小於 1 mL/min/1.73m²）甚至達到蛋白尿緩解（CKD remission）。
+      </p>
+
+      <div class="card-grid" aria-label="核心統計摘要">
+        <article class="status-card" data-status="warn">
+          <div class="metric-label">2027 台灣預估盛行率</div>
+          <div class="metric-value">12%</div>
+          <div class="metric-caption">約 300 萬人受影響，相當於每 8 位成人就有 1 位（與糖尿病相近）</div>
+        </article>
+        <article class="status-card" data-status="ok">
+          <div class="metric-label">DAPA-CKD 主要複合終點</div>
+          <div class="metric-value">-39%</div>
+          <div class="metric-caption">eGFR 降幅 ≥50%、ESKD 或腎/心死亡風險降低（NNT = 19）</div>
+        </article>
+        <article class="status-card" data-status="ok">
+          <div class="metric-label">全因性死亡風險</div>
+          <div class="metric-value">-31%</div>
+          <div class="metric-caption">唯一證實可顯著降低 CKD 全因死亡率之 SGLT2i</div>
+        </article>
+        <article class="status-card" data-status="info">
+          <div class="metric-label">併用 RAASi 延緩透析</div>
+          <div class="metric-value">約 15 年</div>
+          <div class="metric-caption">相較單用 ACEi/ARB，及早併用可大幅拉平 eGFR 惡化斜率</div>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>臨床面向</th>
+              <th>傳統思維（Traditional Approach）</th>
+              <th>現代腎利超前策略（Accelerated Risk-Based）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>介入時機與策略</strong></td>
+              <td>先單線拉高 RASi 劑量，等待 3–6 個月再評估加藥，容易因治療惰性延誤時機</td>
+              <td>依 KDIGO 風險分級加速導入 GDMT 四大支柱（RASi、SGLT2i、ns-MRA、GLP-1RA）</td>
+            </tr>
+            <tr>
+              <td><strong>SGLT2i 用藥定位</strong></td>
+              <td>過去視為血糖藥；eGFR 偏低時誤以為降糖效果差而停用或未開立</td>
+              <td>2024 KDIGO 列為多數 CKD 第一線核心（Level 1A），並持續使用至透析或腎臟移植</td>
+            </tr>
+            <tr>
+              <td><strong>血壓與血脂共管</strong></td>
+              <td>血脂規範主要聚焦糖尿病與已發生心血管事件族群</td>
+              <td>血壓目標 SBP &lt; 120 mmHg（最大耐受）；2026 年 9 月起基層亦適用 CKD 高風險 LDL &lt; 100 mg/dL 規範（如 Rosuvastatin 等）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="sec-evidence" class="fade-in">
+      <div class="section-head">
+        <span class="section-eyebrow">02 · 實證數據與 KDIGO 風險視角</span>
+        <h2>不分糖尿病或腎病成因皆有效保護，且能彌補單用 ARB 無法降死亡率的缺口</h2>
+      </div>
+      <p>
+        回顧過往 RENAAL 與 IDNT 臨床試驗，單用 ARB 雖能降低蛋白尿，卻無法顯著降低病人的死亡風險。DAPA-CKD 研究證實，在標準治療上加入 Forxiga，不僅將洗腎風險降低 36%、首次及總住院風險降低 22%，更將 eGFR 年均下降斜率由 <strong>-3.59 減緩至 -1.67 mL/min/1.73m²/年</strong>（下降速度減緩 54%）。用藥 2 週即可見蛋白尿下降，且不論病人原本 RAASi 劑量高低、或是否合併糖尿病，皆能獲得一致保護。
+      </p>
+
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <h3 id="evidence-chart-title">越早起始治療，腎臟受惠年限越長：不同基準 eGFR 推估延緩透析年數</h3>
+            <p class="metric-caption" id="evidence-chart-sub">資料基礎：DAPA-CKD 事後分析推估（標準治療斜率 -4.13 vs. Dapagliflozin -1.99 mL/min/1.73m²/yr）</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="切換實證圖表視角">
+            <button type="button" class="btn btn-secondary" id="btn-ev-delay" aria-pressed="true" onclick="setEvidenceView('delay')">起始時機與延緩透析年數</button>
+            <button type="button" class="btn btn-secondary" id="btn-ev-etiology" aria-pressed="false" onclick="setEvidenceView('etiology')">不同 CKD 成因 HR 對照</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="evidenceChart" aria-label="DAPA-CKD 臨床實證圖表"></canvas>
+        </div>
+        <p class="chart-note" id="evidence-chart-note">
+          臨床解讀：若於 eGFR 75 時及早治療，推估可延遲進入透析約 15 年；即使等到 eGFR 60 或 45 才介入，仍分別可爭取約 11 年與 7.5 年的無透析時間（推估假設長期服藥順從性維持且未計入競爭死亡風險）。
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">門診實戰提醒：為什麼只看肌酸酐會低估風險？</div>
+        <p>
+          以 KDIGO 2024 風險矩陣來看（如本場 Case A 基線落於 G3bA2，即 eGFR 30–44 且 UACR 30–299 mg/g），病人進入末期腎病的相對風險已是正常基準族群的 <strong>115 倍</strong>，而心血管死亡與全因死亡相對風險亦達 <strong>2.5 至 2.8 倍</strong>。這也是為什麼基層必須主動加測 UACR，才能看見隱藏的器官風險。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="sec-nhi" class="band-wash fade-in">
+      <div class="section-head">
+        <span class="section-eyebrow">03 · 114.07.24 健保規範實戰對照</span>
+        <h2>健保條文設下雙重門檻：看懂「為何有些高風險病人健保開不出去」</h2>
+      </div>
+      <p>
+        演講中張醫師點出基層最真實的困境：健保署雖為 CKD 編列了 SGLT2i 預算，但針對<strong>無糖尿病的純 CKD 患者</strong>規範極為嚴苛——必須先收案 P4P、穩定使用最大耐受劑量 ACEi/ARB 至少 4 週，且「同時符合」eGFR 25–60 與 UACR 200–5000 mg/g。只要蛋白尿落在 A2（30–199）或只有 UPCR 數據，就無法健保給付。使用下方檢核器，可即時對照患者目前該走「健保給付」或啟動「自費 SDM」。
+      </p>
+
+      <div class="checker-grid">
+        <form class="form-panel" onsubmit="return false;" aria-label="Dapagliflozin 健保與自費決策檢核器">
+          <div class="btn-row" aria-label="快速帶入演講個案">
+            <button type="button" class="btn btn-secondary" onclick="loadCasePreset('A')">帶入 Case A 基線（T2DM）</button>
+            <button type="button" class="btn btn-secondary" onclick="loadCasePreset('B')">帶入 Case B 基線（純 CKD）</button>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="chk-dm">是否合併第 2 型糖尿病 (T2DM)？</label>
+              <select id="chk-dm" onchange="evaluateNHI()">
+                <option value="no">否（純 CKD 患者）</option>
+                <option value="yes">是（合併 T2DM）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="chk-p4p">是否已加入 Early CKD 或 Pre-ESRD？</label>
+              <select id="chk-p4p" onchange="evaluateNHI()">
+                <option value="yes">是（已收案追蹤）</option>
+                <option value="no">否（尚未收案）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="chk-rasi">最大耐受劑量 ACEi / ARB 滿 4 週？</label>
+              <select id="chk-rasi" onchange="evaluateNHI()">
+                <option value="yes">是（已穩定使用 ≥ 4 週）</option>
+                <option value="no">否（未使用或未滿 4 週）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="chk-egfr">目前 eGFR (mL/min/1.73m²)</label>
+              <input type="number" id="chk-egfr" min="5" max="150" step="0.1" value="40.5" oninput="evaluateNHI()">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="chk-uacr-status">白蛋白尿 (UACR) 檢驗狀況</label>
+              <select id="chk-uacr-status" onchange="evaluateNHI()">
+                <option value="none">尚未檢驗 UACR（僅有 UPCR 或無資料）</option>
+                <option value="has">已有 UACR 數值</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="chk-uacr">UACR 數值 (mg/g)</label>
+              <input type="number" id="chk-uacr" min="0" max="10000" step="0.1" value="146.1" oninput="evaluateNHI()">
+            </div>
+          </div>
+
+          <label class="checkbox-field" for="chk-excl">
+            <input type="checkbox" id="chk-excl" onchange="evaluateNHI()">
+            <span>具備任一健保排除條件（如：第一型糖尿病、多囊腎、狼瘡/ANCA 腎病、6 個月內免疫抑制/化療、器官移植史、12 週內急性心肌梗塞/中風/TIA/冠狀動脈血管重建）</span>
+          </label>
+        </form>
+
+        <div class="result-panel" aria-live="polite">
+          <article class="status-card" id="nhi-result-card" data-status="warn">
+            <div class="metric-label">即時檢核判定結果</div>
+            <div style="margin-bottom: var(--space-sm);">
+              <span class="chip" id="nhi-result-chip" data-status="warn">檢核中</span>
+            </div>
+            <h3 id="nhi-result-title">尚未符合純 CKD 健保起始條件</h3>
+            <p id="nhi-result-desc"></p>
+            <ul class="check-list" id="nhi-reasons"></ul>
+          </article>
+
+          <article class="status-card" data-status="info">
+            <div class="metric-label">健保停止給付安全紅線</div>
+            <p class="metric-caption" style="color: var(--on-surface);">
+              依健保署 CKD 給付規範，用藥後若追蹤 eGFR 下降至 <strong>&lt; 15 mL/min/1.73m²</strong>，應依健保規定停藥（但臨床指引 2024 KDIGO 建議若無不適仍可評估續用至透析或移植）。
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <details>
+        <summary>查閱完整「衛福部健保署 CKD 給付規範（114.07.24 更新）」與 Early CKD / Pre-ESRD 照護對照</summary>
+        <div class="details-body">
+          <p><strong>純 CKD 給付三大起始要件（須完全符合）：</strong></p>
+          <ul>
+            <li>限用於參加「初期慢性腎臟病照護整合方案 (Early CKD)」或「末期腎臟病前期照護與衛教計畫 (Pre-ESRD)」之患者。</li>
+            <li>用藥前應穩定接受最大耐受劑量之 ACEi 或 ARB 至少 4 週。</li>
+            <li>起始治療數值須同時符合：eGFR ≥ 25 且 ≤ 60 mL/min/1.73m²，且 UACR ≥ 200 且 ≤ 5000 mg/g。</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th>初期慢性腎臟病整合方案 (Early CKD)</th>
+                  <th>末期腎臟病前期照護計畫 (Pre-ESRD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>醫療人員要求</strong></td>
+                  <td>符合資格之腎臟、心臟、新陳代謝專科醫師或通過認證之其他科別醫師（基層診所可參與）</td>
+                  <td>僅限腎臟科專科醫師，並須組成跨領域團隊（含衛教師、營養師、藥師）</td>
+                </tr>
+                <tr>
+                  <td><strong>收案對象</strong></td>
+                  <td>CKD Stage 1–2 合併蛋白尿，或 Stage 3a 族群</td>
+                  <td>CKD Stage 3b、4、5 族群，或嚴重蛋白尿（UPCR &gt; 1,000 mg/gm）族群</td>
+                </tr>
+                <tr>
+                  <td><strong>定期追蹤頻率</strong></td>
+                  <td>每 6 個月定期追蹤</td>
+                  <td>每 3 個月定期追蹤</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="sec-cases" class="fade-in">
+      <div class="section-head">
+        <span class="section-eyebrow">04 · 凱程診所真實臨床個案追蹤</span>
+        <h2>從「健保糖腎換藥」到「純 CKD 自費 26 個月」：看懂 eGFR 微降與蛋白尿改善軌跡</h2>
+      </div>
+      <p>
+        以下兩例皆來自張凱傑醫師診所真實追蹤資料。Case A 示範如何利用糖腎共病身分以健保將 DPP-4i 轉換為 Forxiga 並坦然面對第 3 個月的短暫 eGFR dip；Case B 則展示在不符合健保條件下，透過自費每盒 900 元守住腎功能超過 26 個月的真實曲線。點選下方個案卡切換圖表與完整數據表。
+      </p>
+
+      <div class="case-summary-grid" role="group" aria-label="選擇臨床追蹤個案">
+        <button type="button" class="case-pill-btn" id="btn-case-a" aria-pressed="true" onclick="selectCase('A')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <span class="metric-label" style="margin:0;">CASE A · 健保換藥追蹤 20 個月</span>
+            <span class="chip" data-status="info">T2DM 合併 G3bA2</span>
+          </div>
+          <h3 style="margin-bottom:var(--space-xs);">74 歲男性 · 停用 Linagliptin 改 Forxiga</h3>
+          <p class="metric-caption" style="margin:0;">eGFR 34.3 → 31.2 (M3) → 42.2 (M11) → 36.6 (M20)；UACR 由 146.1 降至最低 43.9 (-70.0%)。</p>
+        </button>
+
+        <button type="button" class="case-pill-btn" id="btn-case-b" aria-pressed="false" onclick="selectCase('B')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+            <span class="metric-label" style="margin:0;">CASE B · 自費護腎超過 26 個月</span>
+            <span class="chip" data-status="ok">無糖尿病 CKD 3.1 年</span>
+          </div>
+          <h3 style="margin-bottom:var(--space-xs);">60–69 歲女性 · 自費 Forxiga (900 元/盒)</h3>
+          <p class="metric-caption" style="margin:0;">基線無 UACR 與 RASi；14 次自費取藥至 Day 792，eGFR 維持 &gt; 50，近兩次 UACR 皆 &lt; 30 mg/g。</p>
+        </button>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <h3 id="case-chart-title">Case A（74 歲男性）：eGFR 走勢與 UACR 蛋白尿變化（追蹤 20 個月）</h3>
+            <p class="metric-caption" id="case-chart-sub">綠色背景帶標示 UACR &lt; 30 mg/g 正常白蛋白尿參考區間；第 1 個月（Day 27）啟動 Forxiga 10 mg QD。</p>
+          </div>
+          <span class="chip" id="case-highlight-chip" data-status="ok">UACR 降幅達 67.3%–70.0%</span>
+        </div>
+        <div class="chart-box" style="min-height: 340px;">
+          <canvas id="caseChart" aria-label="個案 eGFR 與 UACR 追蹤趨勢圖"></canvas>
+        </div>
+        <p class="chart-note" id="case-chart-note"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table id="case-data-table">
+          <thead id="case-table-head"></thead>
+          <tbody id="case-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="sec-sdm" class="band-wash fade-in">
+      <div class="section-head">
+        <span class="section-eyebrow">05 · 門診醫病共享決策 (SDM)</span>
+        <h2>如何向病患解釋「為何初期腎功能微降」與「為何值得自費護腎」</h2>
+      </div>
+      <p>
+        臨床上能否長期留住病人，往往取決於開藥第一天與第一次回診時的心理預期管理。張醫師整理出基層門診最常遭遇的四大疑問與實證溝通話術：
+      </p>
+
+      <div class="sdm-grid">
+        <article class="sdm-card">
+          <span class="chip" data-status="info">情境一 · 初期 eGFR 微降焦慮</span>
+          <h3>「吃顧腎的藥，為什麼抽血數值反而掉了？」</h3>
+          <p>
+            開藥前 3 至 6 個月常見 eGFR 短暫下降（如 Case A 由 34.3 降至 31.2）。務必提前預告，並用「以退為進」解釋腎絲球減壓機轉。
+          </p>
+          <div class="sdm-quote">
+            「這不是傷腎，而是幫腎臟『降壓減負』。就像車子開慢一點引擎才不會燒壞，我們看的是往後 10 到 15 年不洗腎的時間。」
+          </div>
+        </article>
+
+        <article class="sdm-card" data-status="ok">
+          <span class="chip" data-status="ok">情境二 · 預期管理與有感指標</span>
+          <h3>「吃了這個藥，我的腎功能會不會回到 60 分？」</h3>
+          <p>
+            避免讓病患誤以為用藥能讓腎臟「返老還童」。隨年齡增長每年仍會自然衰退，藥物是把每年下降約 3.6–4.6 分的斜率減半，而<strong>UACR 下降（T2DM 約降 35%、Non-T2DM 約降 15%）</strong>才是病人最看得到的進步。
+          </p>
+          <div class="sdm-quote">
+            「腎臟受損沒辦法倒退回年輕時，但我們把流失速度減半，並用尿蛋白數字減少來驗證治療有在保護您。」
+          </div>
+        </article>
+
+        <article class="sdm-card" data-status="warn">
+          <span class="chip" data-status="warn">情境三 · 自費價值的現實比喻</span>
+          <h3>「健保都沒給付，是不是還不用急著吃？」</h3>
+          <p>
+            不應讓患者等到 UACR ≥ 200 才開始治療。以每月一盒約 900 元（每天約 30 元）對比目前市場上動輒上萬元的自費減重針劑，當病人理解價值時接受度相當高。
+          </p>
+          <div class="sdm-quote">
+            「現在去買一顆腎臟買不到，但保護腎臟的藥每天大約 30 元就買得到。這是在趁還有腎功能時先幫自己『買時間』。」
+          </div>
+        </article>
+
+        <article class="sdm-card">
+          <span class="chip" data-status="info">情境四 · 自費要吃多久的承諾</span>
+          <h3>「醫師，我這樣自費是不是要吃到一輩子？」</h3>
+          <p>
+            給予病人明確的安全感與退場轉換機制，是像 Case B 願意穩定自費超過 26 個月（14 次回診）的關鍵。
+          </p>
+          <div class="sdm-quote">
+            「醫學會持續在爭取放寬早期給付；未來只要健保開放條件，或日後病程剛好跨過健保標準，診所第一時間就會幫您轉回健保。」
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="sec-action" class="fade-in">
+      <div class="section-head">
+        <span class="section-eyebrow">06 · 課後診間立即可執行行動檢核</span>
+        <h2>明日門診就開始落實的 6 項「腎利超前」SOP（進度自動儲存）</h2>
+      </div>
+
+      <div class="checklist-card">
+        <div class="progress-header">
+          <div>
+            <h3 style="margin:0;" id="checklist-progress-label">已完成 0 / 6 項臨床執行檢核</h3>
+            <p class="metric-caption" style="margin:0;">勾選項目與診所備忘筆記會透過系統狀態自動保留，下次開啟講義可直接接續。</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="exportActionSummary()">匯出檢核摘要 (.txt)</button>
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-action" onclick="resetChecklist(this)">重設檢核進度</button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-progress-bar"></div>
+        </div>
+
+        <ul class="action-items" id="action-list">
+          <li class="action-item" data-id="act-1">
+            <input type="checkbox" id="act-1" onchange="toggleActionItem('act-1', this.checked)">
+            <label for="act-1">
+              <span class="action-title">1. 盤點診所內 T2DM 合併 CKD、且仍單用 DPP-4i（如 Linagliptin）的患者</span>
+              <span class="action-sub">參考 Case A 模式：若無禁忌症，評估將 DPP-4i 轉換為健保 SGLT2i (Forxiga 10 mg QD) 並併用 RASi，兼顧控糖與心腎死亡保護。</span>
+            </label>
+          </li>
+          <li class="action-item" data-id="act-2">
+            <input type="checkbox" id="act-2" onchange="toggleActionItem('act-2', this.checked)">
+            <label for="act-2">
+              <span class="action-title">2. 針對高風險病患補齊 UACR 檢驗，避免僅憑 Creatinine 或 UPCR 漏判風險</span>
+              <span class="action-sub">將 eGFR 與 UACR 併看 KDIGO 風險熱圖，作為 Early CKD 收案與日後爭取健保轉換的基準依據。</span>
+            </label>
+          </li>
+          <li class="action-item" data-id="act-3">
+            <input type="checkbox" id="act-3" onchange="toggleActionItem('act-3', this.checked)">
+            <label for="act-3">
+              <span class="action-title">3. 篩選「健保開不出去」的純 CKD 患者，啟動自費護腎 SDM 溝通</span>
+              <span class="action-sub">參考 Case B 模式（eGFR 25–60 但 UACR &lt; 200 或尚未用滿 4 週 RASi），說明每日約 30 元（900 元/盒）「幫腎臟買時間」與未來轉健保承諾。</span>
+            </label>
+          </li>
+          <li class="action-item" data-id="act-4">
+            <input type="checkbox" id="act-4" onchange="toggleActionItem('act-4', this.checked)">
+            <label for="act-4">
+              <span class="action-title">4. 開立 SGLT2i 當下即預先衛教「前 3–6 個月 eGFR 微降」與「追 UACR 指標」</span>
+              <span class="action-sub">降低首次回診抽血時的恐慌與自行停藥風險，讓患者看見尿蛋白改善的正向回饋。</span>
+            </label>
+          </li>
+          <li class="action-item" data-id="act-5">
+            <input type="checkbox" id="act-5" onchange="toggleActionItem('act-5', this.checked)">
+            <label for="act-5">
+              <span class="action-title">5. 落實血壓（SBP &lt; 120 mmHg）與血脂（CKD 患者 LDL &lt; 100 mg/dL）共管</span>
+              <span class="action-sub">善用 2026 年 9 月起基層適用的降血脂新規範，搭配中/高強度 Statin 同步降低心血管風險。</span>
+            </label>
+          </li>
+          <li class="action-item" data-id="act-6">
+            <input type="checkbox" id="act-6" onchange="toggleActionItem('act-6', this.checked)">
+            <label for="act-6">
+              <span class="action-title">6. 檢視可否加速導入 GDMT 四大支柱（RASi + SGLT2i + ns-MRA + GLP-1RA）</span>
+              <span class="action-sub">依 2025 Accelerated Risk-Based 策略，避免單線久候造成的治療惰性，對極高風險患者盡早整合併用。</span>
+            </label>
+          </li>
+        </ul>
+
+        <div class="notes-box">
+          <label for="clinic-memo">診所個人實作備忘（例如：預計優先檢視的門診病患條件、院內自費衛教單張調整）</label>
+          <textarea id="clinic-memo" placeholder="在此輸入您的門診實作筆記，內容將自動儲存於此講義中…" oninput="saveClinicMemo(this.value)"></textarea>
+          <div class="inline-status" id="action-status-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>資料來源與臨床參考依據</strong>
+      <ul>
+        <li>演講實錄與投影片：張凱傑醫師（凱程診所）〈從控糖走向器官保護：基層醫師為何要更早介入 SGLT2i〉及 30 頁簡報與 Case A / Case B 追蹤資料（2026 年 12 月 13 日）；陳俊紅理事長開場致詞。</li>
+        <li>臨床指引與研究：KDIGO 2024 CKD Clinical Practice Guideline (Kidney Int. 2024;105(4S):S117–S314)；DAPA-CKD 試驗系列文獻 (N Engl J Med 2020; Eur Heart J 2021; Lancet Diabetes Endocrinol 2021; J Am Heart Assoc 2023; Adv Ther 2024; Kidney Med 2024; Kidney360 2021)；Neuen BL et al. (Nephrol Dial Transplant 2025)。</li>
+        <li>給付規定：衛福部中央健康保險署藥品給付規定第二節心臟血管及腎臟藥物（114.07.24 更新）與 Early CKD / Pre-ESRD 照護方案規定。</li>
+      </ul>
+      <p>
+        臨床使用提示：本互動摘要僅供醫療專業人員學術交流與臨床查考整理之用，實際處方與劑量調整請依衛生福利部核准仿單、最新健保給付公告及個別病患臨床狀況審慎評估。
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const ACTION_IDS = [`act-1`, `act-2`, `act-3`, `act-4`, `act-5`, `act-6`];
+    let appState = {
+      checkedIds: [],
+      memo: ``,
+      evidenceView: `delay`,
+      activeCase: `A`
+    };
+
+    let evidenceChartInstance = null;
+    let caseChartInstance = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* Section 2: Evidence Chart */
+    function setEvidenceView(view) {
+      appState.evidenceView = view;
+      const btnDelay = document.getElementById(`btn-ev-delay`);
+      const btnEtiology = document.getElementById(`btn-ev-etiology`);
+      if (btnDelay) btnDelay.setAttribute(`aria-pressed`, view === `delay` ? `true` : `false`);
+      if (btnEtiology) btnEtiology.setAttribute(`aria-pressed`, view === `etiology` ? `true` : `false`);
+      renderEvidenceChart(view);
+      persistState();
+    }
+
+    function renderEvidenceChart(view) {
+      const canvas = document.getElementById(`evidenceChart`);
+      const titleEl = document.getElementById(`evidence-chart-title`);
+      const subEl = document.getElementById(`evidence-chart-sub`);
+      const noteEl = document.getElementById(`evidence-chart-note`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (evidenceChartInstance) {
+        evidenceChartInstance.destroy();
+        evidenceChartInstance = null;
+      }
+
+      const cPrimary = getCssVar(`--data-1`);
+      const cGreen = getCssVar(`--data-2`);
+      const cContext = getCssVar(`--data-context`);
+      const cSlate = getCssVar(`--on-surface-variant`);
+      const cGrid = getCssVar(`--outline-variant`);
+      const cError = getCssVar(`--error`);
+
+      if (view === `delay`) {
+        if (titleEl) titleEl.textContent = `越早起始治療，腎臟受惠年限越長：不同基準 eGFR 推估延緩透析年數`;
+        if (subEl) subEl.textContent = `資料基礎：DAPA-CKD 事後分析推估（標準治療斜率 -4.13 vs. Dapagliflozin -1.99 mL/min/1.73m²/yr）`;
+        if (noteEl) noteEl.textContent = `臨床解讀：若於 eGFR 75 時及早治療，推估可延遲進入透析約 15 年；即使等到 eGFR 60 或 45 才介入，仍分別可爭取約 11 年與 7.5 年的無透析時間（推估假設長期服藥順從性維持且未計入競爭死亡風險）。`;
+
+        evidenceChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [`從 eGFR 75 開始介入`, `從 eGFR 60 開始介入`, `從 eGFR 45 開始介入`],
+            datasets: [
+              {
+                label: `推估延緩進入透析年數（年）`,
+                data: [15.0, 11.0, 7.5],
+                backgroundColor: [cPrimary, cGreen, cContext],
+                borderRadius: 4,
+                barPercentage: 0.55
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `延遲透析約 ${ctx.parsed.y} 年`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 18,
+                title: { display: true, text: `推估延遲年數（年）`, color: cSlate },
+                grid: { color: cGrid },
+                ticks: { color: cSlate }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: cSlate, font: { weight: `700` } }
+              }
+            }
+          }
+        });
+      } else {
+        if (titleEl) titleEl.textContent = `DAPA-CKD 跨不同 CKD 成因主要複合終點風險比 (Hazard Ratio vs. Placebo)`;
+        if (subEl) subEl.textContent = `數值越低代表風險下降越多（1.0 為無差異基準線）；資料來源：Wheeler DC et al., 2021`;
+        if (noteEl) noteEl.textContent = `臨床解讀：不論是糖尿病腎病變 (HR 0.63)、IgA 腎病變 (HR 0.29)、腎絲球腎炎 (HR 0.43)、高血壓/缺血性腎病變 (HR 0.75) 或其他原因 (HR 0.58)，Forxiga 皆展現一致下降趨勢。`;
+
+        evidenceChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [
+              `IgA 腎病變 (0.12–0.73)`,
+              `腎絲球腎炎 (0.26–0.71)`,
+              `其他／不明原因 (0.29–1.19)`,
+              `糖尿病腎病變 (0.51–0.72)`,
+              `缺血／高血壓性腎病變 (0.44–1.26)`
+            ],
+            datasets: [
+              {
+                label: `Hazard Ratio (點估計值)`,
+                data: [0.29, 0.43, 0.58, 0.63, 0.75],
+                backgroundColor: [cGreen, cGreen, cPrimary, cPrimary, cPrimary],
+                borderRadius: 4,
+                barPercentage: 0.58
+              },
+              {
+                label: `無差異基準 (HR = 1.0)`,
+                data: [1.0, 1.0, 1.0, 1.0, 1.0],
+                type: `line`,
+                borderColor: cError,
+                borderDash: [6, 4],
+                borderWidth: 2,
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: `top`, labels: { color: cSlate } },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    if (ctx.datasetIndex === 1) return `基準線 HR = 1.0`;
+                    const rrr = Math.round((1 - ctx.parsed.x) * 100);
+                    return `HR ${ctx.parsed.x.toFixed(2)}（約降風險 ${rrr}%）`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 1.2,
+                title: { display: true, text: `Hazard Ratio (< 1.0 傾向 Forxiga 獲益)`, color: cSlate },
+                grid: { color: cGrid },
+                ticks: { color: cSlate }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: cSlate, font: { weight: `600` } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* Section 3: NHI Checker */
+    function loadCasePreset(which) {
+      const dm = document.getElementById(`chk-dm`);
+      const p4p = document.getElementById(`chk-p4p`);
+      const rasi = document.getElementById(`chk-rasi`);
+      const egfr = document.getElementById(`chk-egfr`);
+      const uacrStatus = document.getElementById(`chk-uacr-status`);
+      const uacr = document.getElementById(`chk-uacr`);
+      const excl = document.getElementById(`chk-excl`);
+      if (!dm || !p4p || !rasi || !egfr || !uacrStatus || !uacr || !excl) return;
+
+      excl.checked = false;
+      if (which === `A`) {
+        dm.value = `yes`;
+        p4p.value = `yes`;
+        rasi.value = `yes`;
+        egfr.value = `34.3`;
+        uacrStatus.value = `has`;
+        uacr.value = `146.1`;
+      } else {
+        dm.value = `no`;
+        p4p.value = `yes`;
+        rasi.value = `no`;
+        egfr.value = `40.5`;
+        uacrStatus.value = `none`;
+        uacr.value = `0`;
+      }
+      evaluateNHI();
+    }
+
+    function evaluateNHI() {
+      const dmEl = document.getElementById(`chk-dm`);
+      const p4pEl = document.getElementById(`chk-p4p`);
+      const rasiEl = document.getElementById(`chk-rasi`);
+      const egfrEl = document.getElementById(`chk-egfr`);
+      const uacrStatusEl = document.getElementById(`chk-uacr-status`);
+      const uacrEl = document.getElementById(`chk-uacr`);
+      const exclEl = document.getElementById(`chk-excl`);
+
+      const card = document.getElementById(`nhi-result-card`);
+      const chip = document.getElementById(`nhi-result-chip`);
+      const title = document.getElementById(`nhi-result-title`);
+      const desc = document.getElementById(`nhi-result-desc`);
+      const reasonsEl = document.getElementById(`nhi-reasons`);
+
+      if (!dmEl || !p4pEl || !rasiEl || !egfrEl || !uacrStatusEl || !uacrEl || !exclEl || !card || !chip || !title || !desc || !reasonsEl) return;
+
+      const isDM = dmEl.value === `yes`;
+      const isP4P = p4pEl.value === `yes`;
+      const hasRasi = rasiEl.value === `yes`;
+      const egfr = parseFloat(egfrEl.value);
+      const hasUacr = uacrStatusEl.value === `has`;
+      const uacr = parseFloat(uacrEl.value);
+      const hasExcl = exclEl.checked;
+
+      uacrEl.disabled = !hasUacr;
+
+      const reasons = [];
+      if (!isNaN(egfr) && egfr < 15) {
+        card.setAttribute(`data-status`, `alert`);
+        chip.setAttribute(`data-status`, `alert`);
+        chip.textContent = `停藥 / 不符健保給付`;
+        title.textContent = `eGFR < 15 mL/min/1.73m²：依健保 CKD 規範應予停藥`;
+        desc.textContent = `現行健保 CKD 規定若 eGFR 降至 15 以下須停藥（或起始 eGFR 須 ≥ 25）。臨床上請依最新腎臟專科評估與仿單規範審慎處置。`;
+        reasonsEl.innerHTML = `<li>• 目前 eGFR 為 ${egfr}，低於健保 CKD 停藥門檻 (&lt; 15)。</li>`;
+        return;
+      }
+
+      if (hasExcl) {
+        card.setAttribute(`data-status`, `alert`);
+        chip.setAttribute(`data-status`, `alert`);
+        chip.textContent = `符合排除條件`;
+        title.textContent = `不可依健保 CKD 規範開立（具排除條件）`;
+        desc.textContent = `依 114.07.24 健保條文，具備第一型糖尿病、多囊腎、狼瘡/ANCA 腎病、近半年免疫抑制治療、移植或近 12 週急性心血管事件者不適用 CKD 健保給付。`;
+        reasonsEl.innerHTML = `<li>• 請核對病人個別病史，必要時照會腎臟或心臟專科評估替代方案。</li>`;
+        return;
+      }
+
+      const egfrOkForCkd = !isNaN(egfr) && egfr >= 25 && egfr <= 60;
+      const uacrOkForCkd = hasUacr && !isNaN(uacr) && uacr >= 200 && uacr <= 5000;
+
+      if (isDM) {
+        if (egfrOkForCkd && uacrOkForCkd && isP4P && hasRasi) {
+          card.setAttribute(`data-status`, `ok`);
+          chip.setAttribute(`data-status`, `ok`);
+          chip.textContent = `雙重符合健保`;
+          title.textContent = `同時符合 T2DM 路徑與純 CKD 健保給付規範`;
+          desc.textContent = `如已使用 DPP-4i 且未達最佳器官保護，可依血糖或腎臟給付規定開立或轉換為 SGLT2i。`;
+          reasonsEl.innerHTML = `<li>• 具備第 2 型糖尿病適應症，且亦滿足 CKD 給付條件。</li>`;
+        } else {
+          card.setAttribute(`data-status`, `ok`);
+          chip.setAttribute(`data-status`, `info`);
+          chip.textContent = `可走糖尿病健保路徑`;
+          title.textContent = `雖未完全符合「純 CKD」條文，但可評估以 T2DM 規範健保開立`;
+          desc.textContent = `正如演講中 Case A（eGFR 34.3、UACR 146.1 &lt; 200）：雖不符純 CKD 給付標準，但因具 T2DM 診斷，得以將 Linagliptin 轉換為健保 Forxiga 守護心腎。`;
+          if (!uacrOkForCkd) reasons.push(`• 若以純 CKD 條文檢視：UACR 尚未達 200–5000 mg/g 區間。`);
+          if (!isP4P) reasons.push(`• 建議同步納入 Early CKD / 糖尿病整合照護方案追蹤。`);
+          if (!hasRasi) reasons.push(`• 如無禁忌症，建議併用最大耐受劑量 ACEi/ARB 發揮雙重護腎。`);
+          reasonsEl.innerHTML = reasons.map(r => `<li>${r}</li>`).join(``);
+        }
+        return;
+      }
+
+      /* Non-DM CKD */
+      if (isP4P && hasRasi && egfrOkForCkd && uacrOkForCkd) {
+        card.setAttribute(`data-status`, `ok`);
+        chip.setAttribute(`data-status`, `ok`);
+        chip.textContent = `符合 CKD 健保給付`;
+        title.textContent = `完全符合 114.07.24 純 CKD 健保起始條件`;
+        desc.textContent = `可立即於門診開立健保 Dapagliflozin 10 mg QD，並向病人預先衛教前 3–6 個月 eGFR 微降現象。`;
+        reasonsEl.innerHTML = `
+          <li>• 已加入 Early CKD 或 Pre-ESRD 照護方案。</li>
+          <li>• 已穩定使用最大耐受劑量 ACEi/ARB ≥ 4 週。</li>
+          <li>• eGFR (${egfr}) 落於 25–60 區間，UACR (${uacr}) 落於 200–5000 區間。</li>
+        `;
+      } else {
+        card.setAttribute(`data-status`, `warn`);
+        chip.setAttribute(`data-status`, `warn`);
+        chip.textContent = `健保尚未涵蓋 · 建議啟動自費 SDM`;
+        title.textContent = `現階段無法健保開立，但臨床上應評估自費及早護腎`;
+        desc.textContent = `依 2024 KDIGO 指引與 DAPA-CKD 實證，此族群已能明顯受惠。建議於門診說明「每盒 900 元（約 30 元/日）為腎臟買時間」並承諾日後達標即協助轉健保。`;
+        if (!isP4P) reasons.push(`• 缺口：尚未加入 Early CKD 或 Pre-ESRD 照護計畫。`);
+        if (!hasRasi) reasons.push(`• 缺口：尚未穩定使用最大耐受劑量 ACEi/ARB 滿 4 週（Case B 自費原因之一）。`);
+        if (!egfrOkForCkd) {
+          reasons.push(`• 缺口：eGFR (${isNaN(egfr) ? `未填` : egfr}) 未落於健保限定之 25–60 區間${!isNaN(egfr) && egfr > 60 ? `（早期高於 60 但若有蛋白尿仍屬 KDIGO 保護對象）` : ``}。`);
+        }
+        if (!hasUacr) {
+          reasons.push(`• 缺口：尚無 UACR 數值（僅 UPCR 無法申請健保，建議補驗 UACR；Case B 亦同）。`);
+        } else if (!uacrOkForCkd) {
+          reasons.push(`• 缺口：UACR (${isNaN(uacr) ? `未填` : uacr} mg/g) 未達健保門檻 200–5000 mg/g。`);
+        }
+        reasonsEl.innerHTML = reasons.map(r => `<li>${r}</li>`).join(``);
+      }
+    }
+
+    /* Section 4: Case A & B Explorer */
+    const CASE_DATA = {
+      A: {
+        title: `Case A（74 歲男性）：eGFR 走勢與 UACR 蛋白尿變化（追蹤 20 個月）`,
+        sub: `第 1 個月（Day 27）停用 Linagliptin 改用健保 Forxiga 10 mg QD（併用 Valsartan 160 mg）；綠色帶為 UACR < 30 mg/g 正常參考區間。`,
+        chip: `UACR 最低 43.9 (-70.0%)`,
+        note: `關鍵臨床觀察：換藥後第 3 個月（Day 87）出現典型初期血液動力學 eGFR 微降（34.3 → 31.2），醫師未停藥持續衛教，第 11 個月 eGFR 回升至 42.2，第 20 個月穩定維持 36.6（仍在 G3b），且 UACR 由 146.1 大幅降至 47.8 mg/g（-67.3%）。`,
+        labels: [`第 0 月\n(基線)`, `第 3 月\n(Day 87)`, `第 11 月\n(Day 349)`, `第 17 月\n(UACR低點)`, `第 20 月\n(期末)`],
+        egfr: [34.3, 31.2, 42.2, null, 36.6],
+        uacr: [146.1, 178.6, 91.6, 43.9, 47.8],
+        headers: [`追蹤時間點`, `eGFR`, `UACR (mg/g)`, `血壓 / 代謝指標`, `用藥與臨床備註`],
+        rows: [
+          [`第 0 個月 (Day 0)`, `34.3`, `146.1`, `BP 146/82 · HbA1c 8.2% · LDL 86`, `基線 G3bA2；Linagliptin 5 mg + Metformin 500 mg + Valsartan 160 mg + Indapamide 1.5 mg + Bisoprolol 5 mg`],
+          [`第 1 個月 (Day 27)`, `當日無檢驗`, `當日無檢驗`, `—`, `停用 Linagliptin，改開立健保 Forxiga 10 mg QD；其餘降壓與 Metformin 續用`],
+          [`第 3 個月 (Day 87)`, `31.2（短暫微降）`, `178.6`, `BP 140/80 · HbA1c 6.6% · LDL 67`, `出現預期內之初期 eGFR dip，持續衛教未停藥；HbA1c 明顯改善`],
+          [`第 11 個月 (Day 349)`, `42.2（觀察期最高）`, `91.6`, `BP 134/76 · HbA1c 5.8% · LDL 72`, `白蛋白尿由 A2 高峰顯著回降，血壓與血糖穩定達標`],
+          [`第 17 個月`, `—`, `43.9（相對基線 -70.0%）`, `—`, `觀察期 UACR 最低值`],
+          [`第 20 個月（觀察期末）`, `36.6`, `47.8（相對基線 -67.3%）`, `—`, `腎功能穩定維持於 G3b 範圍，大幅降低洗腎與死亡風險`]
+        ]
+      },
+      B: {
+        title: `Case B（60–69 歲女性）：非糖尿病 CKD 自費 Forxiga 超過 26 個月軌跡`,
+        sub: `基線僅有 UPCR 186.7（無 UACR 與 ACEi/ARB）；圖表嚴謹分列 eGFR 軌跡與後續獲得 UACR 後之 5 次實測值，綠色帶標示 UACR < 30 mg/g 達標區間。`,
+        chip: `連續 14 次自費 · 近兩次 UACR < 30`,
+        note: `嚴謹註記：UPCR（第 0、2.5/5.5、8.3 個月分別為 186.7、163、180.2 mg/g）與 UACR 屬不同檢驗單位，故不混畫於同一條折線。自費 Forxiga（900 元/盒）啟動後 eGFR 維持於 51 以上，且 UACR 五點實測為 68.5 → 19.2 → 91.5 → 8.3 → 22.7 mg/g，最近兩次皆成功落於 30 mg/g 以下正常範圍。`,
+        labels: [`基線 (Day -11)`, `M2.5 (Day 77)`, `M8.3 (首測UACR)`, `M14 (Day 426)`, `後續追蹤①`, `後續追蹤②`, `近期追蹤 (至Day 792)`],
+        egfr: [40.5, 51.1, 55.8, 51.0, null, null, null],
+        uacr: [null, null, 68.5, 19.2, 91.5, 8.3, 22.7],
+        headers: [`追蹤時間點`, `eGFR / Cr`, `UACR / UPCR`, `其他數值 (BP / LDL / UA)`, `自費與臨床備註`],
+        rows: [
+          [`第 0 個月 (Day -11 / Day 0)`, `40.5 / Cr 1.31`, `UACR 無 · UPCR 186.7`, `LDL 80 · 尿酸 6.2`, `無 DM、無 ACEi/ARB 且無 UACR；開始自費 Forxiga 10 mg QD（900 元/盒）+ Pitavastatin 2 mg QN`],
+          [`第 2.5 個月 (Day 77)`, `51.1 / Cr 1.07`, `UACR 無 · UPCR 163`, `LDL 86 · 尿酸 5.4`, `用藥約 2.5 個月 eGFR 回升至 50 以上`],
+          [`第 8.3 個月 (Day 252)`, `55.8 / Cr —`, `首次 UACR 68.5 · UPCR 180.2`, `BP 120/85 · LDL 101 · 尿酸 5.0`, `補齊第一筆 UACR 68.5 mg/g；持續自費回診開立`],
+          [`第 14.0 個月 (Day 426)`, `51.0 / Cr 1.12`, `UACR 19.2`, `BP 128/85 · LDL 120 · 尿酸 5.5`, `滿一年追蹤，UACR 首次降至 30 mg/g 以下`],
+          [`後續長期追蹤（至 Day 792）`, `未再低於 40`, `UACR 91.5 → 8.3 → 22.7`, `—`, `累計 14 次自費取藥、服藥持續超過 26 個月，最近兩次 UACR 均維持 < 30 mg/g`]
+        ]
+      }
+    };
+
+    function selectCase(which) {
+      appState.activeCase = which;
+      const btnA = document.getElementById(`btn-case-a`);
+      const btnB = document.getElementById(`btn-case-b`);
+      if (btnA) btnA.setAttribute(`aria-pressed`, which === `A` ? `true` : `false`);
+      if (btnB) btnB.setAttribute(`aria-pressed`, which === `B` ? `true` : `false`);
+      renderCaseSection(which);
+      persistState();
+    }
+
+    function renderCaseSection(which) {
+      const d = CASE_DATA[which];
+      if (!d) return;
+
+      const titleEl = document.getElementById(`case-chart-title`);
+      const subEl = document.getElementById(`case-chart-sub`);
+      const chipEl = document.getElementById(`case-highlight-chip`);
+      const noteEl = document.getElementById(`case-chart-note`);
+      const headEl = document.getElementById(`case-table-head`);
+      const bodyEl = document.getElementById(`case-table-body`);
+
+      if (titleEl) titleEl.textContent = d.title;
+      if (subEl) subEl.textContent = d.sub;
+      if (chipEl) chipEl.textContent = d.chip;
+      if (noteEl) noteEl.textContent = d.note;
+
+      if (headEl) {
+        headEl.innerHTML = `<tr>${d.headers.map(h => `<th>${h}</th>`).join(``)}</tr>`;
+      }
+      if (bodyEl) {
+        bodyEl.innerHTML = d.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join(``)}</tr>`).join(``);
+      }
+
+      renderCaseChart(d);
+    }
+
+    function renderCaseChart(d) {
+      const canvas = document.getElementById(`caseChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (caseChartInstance) {
+        caseChartInstance.destroy();
+        caseChartInstance = null;
+      }
+
+      const cTeal = getCssVar(`--data-1`);
+      const cAmber = getCssVar(`--data-3`);
+      const cGreen = getCssVar(`--tertiary`);
+      const cSlate = getCssVar(`--on-surface-variant`);
+      const cGrid = getCssVar(`--outline-variant`);
+
+      const targetBandPlugin = {
+        id: `uacrTargetBand`,
+        beforeDraw: function(chart) {
+          const yScale = chart.scales.yUacr;
+          if (!yScale) return;
+          const ctx = chart.ctx;
+          const area = chart.chartArea;
+          const yTop = yScale.getPixelForValue(30);
+          const yBottom = yScale.getPixelForValue(0);
+          ctx.save();
+          ctx.fillStyle = cGreen;
+          ctx.globalAlpha = 0.11;
+          ctx.fillRect(area.left, yTop, area.right - area.left, yBottom - yTop);
+          ctx.globalAlpha = 0.85;
+          ctx.fillStyle = cGreen;
+          ctx.font = `600 12px Figtree, sans-serif`;
+          ctx.fillText(`UACR 目標帶 (< 30 mg/g)`, area.left + 8, yTop - 6);
+          ctx.restore();
+        }
+      };
+
+      caseChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: d.labels,
+          datasets: [
+            {
+              label: `eGFR (mL/min/1.73m²)`,
+              data: d.egfr,
+              yAxisID: `yEgfr`,
+              borderColor: cTeal,
+              backgroundColor: cTeal,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              spanGaps: true,
+              tension: 0.2
+            },
+            {
+              label: `UACR (mg/g)`,
+              data: d.uacr,
+              yAxisID: `yUacr`,
+              borderColor: cAmber,
+              backgroundColor: cAmber,
+              borderWidth: 2.5,
+              borderDash: [4, 3],
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              spanGaps: true,
+              tension: 0.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: { position: `top`, labels: { color: cSlate, font: { weight: `600` } } }
+          },
+          scales: {
+            yEgfr: {
+              type: `linear`,
+              position: `left`,
+              min: 20,
+              max: 70,
+              title: { display: true, text: `eGFR (mL/min/1.73m²)`, color: cTeal },
+              grid: { color: cGrid },
+              ticks: { color: cTeal }
+            },
+            yUacr: {
+              type: `linear`,
+              position: `right`,
+              min: 0,
+              max: 210,
+              title: { display: true, text: `UACR (mg/g)`, color: cAmber },
+              grid: { drawOnChartArea: false },
+              ticks: { color: cAmber }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: cSlate }
+            }
+          }
+        },
+        plugins: [targetBandPlugin]
+      });
+    }
+
+    /* Section 6: Checklist & State Persistence */
+    function updateChecklistUI() {
+      const total = ACTION_IDS.length;
+      const doneCount = appState.checkedIds.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      const label = document.getElementById(`checklist-progress-label`);
+      const bar = document.getElementById(`checklist-progress-bar`);
+      if (label) label.textContent = `已完成 ${doneCount} / ${total} 項臨床執行檢核（${pct}%）`;
+      if (bar) bar.style.width = `${pct}%`;
+
+      ACTION_IDS.forEach(function(id) {
+        const cb = document.getElementById(id);
+        const li = document.querySelector(`.action-item[data-id="${id}"]`);
+        const isChecked = appState.checkedIds.indexOf(id) !== -1;
+        if (cb) cb.checked = isChecked;
+        if (li) {
+          if (isChecked) li.classList.add(`done`);
+          else li.classList.remove(`done`);
+        }
+      });
+
+      const memoEl = document.getElementById(`clinic-memo`);
+      if (memoEl && memoEl.value !== appState.memo) {
+        memoEl.value = appState.memo || ``;
+      }
+    }
+
+    function toggleActionItem(id, checked) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (checked && idx === -1) {
+        appState.checkedIds.push(id);
+      } else if (!checked && idx !== -1) {
+        appState.checkedIds.splice(idx, 1);
+      }
+      updateChecklistUI();
+      showActionStatus(`已更新並儲存檢核進度`);
+      persistState();
+    }
+
+    function saveClinicMemo(val) {
+      appState.memo = val;
+      showActionStatus(`備忘筆記已自動儲存`);
+      persistState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重設`;
+        showActionStatus(`請再次點擊「再次點擊確認重設」以清除勾選與筆記`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設檢核進度`;
+      appState.checkedIds = [];
+      appState.memo = ``;
+      const memoEl = document.getElementById(`clinic-memo`);
+      if (memoEl) memoEl.value = ``;
+      updateChecklistUI();
+      showActionStatus(`已重設所有課後檢核進度`);
+      persistState();
+    }
+
+    function showActionStatus(msg) {
+      const el = document.getElementById(`action-status-msg`);
+      if (el) el.textContent = msg;
+    }
+
+    function exportActionSummary() {
+      const lines = [
+        `【基層醫師 SGLT2i 腎利超前 · 課後執行檢核摘要】`,
+        `講座：張凱傑醫師〈從控糖走向器官保護：基層醫師為何要更早介入 SGLT2i〉`,
+        `進度：已完成 ${appState.checkedIds.length} / ${ACTION_IDS.length} 項`,
+        ``,
+        `檢核明細：`
+      ];
+
+      ACTION_IDS.forEach(function(id) {
+        const cb = document.getElementById(id);
+        const li = document.querySelector(`.action-item[data-id="${id}"]`);
+        const titleEl = li ? li.querySelector(`.action-title`) : null;
+        const mark = appState.checkedIds.indexOf(id) !== -1 ? `[已完成]` : `[待執行]`;
+        const text = titleEl ? titleEl.textContent : id;
+        lines.push(`${mark} ${text}`);
+      });
+
+      lines.push(``);
+      lines.push(`診所個人實作備忘：`);
+      lines.push(appState.memo ? appState.memo : `（尚未填寫備忘）`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `SGLT2i_CKD_門診行動檢核摘要.txt`
+        });
+        showActionStatus(`已匯出檢核摘要文字檔`);
+      } else {
+        showActionStatus(`目前環境不支援檔案匯出，已保留畫面檢核紀錄`);
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Safe no-op if host rejects transient write */
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.fade-in`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function(el) { el.classList.add(`visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.checkedIds)) appState.checkedIds = saved.checkedIds;
+            if (typeof saved.memo === `string`) appState.memo = saved.memo;
+            if (saved.evidenceView === `delay` || saved.evidenceView === `etiology`) appState.evidenceView = saved.evidenceView;
+            if (saved.activeCase === `A` || saved.activeCase === `B`) appState.activeCase = saved.activeCase;
+          }
+        } catch (err) {
+          /* Fallback to defaults */
+        }
+      }
+
+      setEvidenceView(appState.evidenceView);
+      evaluateNHI();
+      selectCase(appState.activeCase);
+      updateChecklistUI();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>健保限制下的臨床痛點：及早辨識自費病人、SGLT2i 介入時機與自費對話技巧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Vitals palette tokens */
+      --background: #ffffff;
+      --surface-page: #f7fafb;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Derived semantic tints */
+      --positive: #2e7d4f;
+      --positive-bg: #eaf5ee;
+      --warning: #b86e00;
+      --warning-bg: #fff6e6;
+      --warning-ink: #6e4200;
+      --error-bg: #fbeceb;
+      --focus: #0f7c8a;
+
+      /* Fonts (Noto Sans TC first for CJK, Vitals Figtree/Atkinson for numerals & Latin) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Radii & effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Narrative type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.85rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      background: var(--surface-page);
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Masthead */
+    .masthead {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.3;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-bg);
+      color: var(--warning-ink);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: clamp(1.03rem, 0.98rem + 0.25vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--card-border);
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .meta-val {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Warning Banner */
+    .status-banner {
+      background: var(--warning-bg);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--warning);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--warning-ink);
+    }
+    .status-banner-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--warning-ink);
+    }
+    .status-banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Inline TBC Badge */
+    .tbc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--warning-bg);
+      color: var(--warning-ink);
+      border: 1px solid var(--warning);
+      border-radius: var(--rounded-full);
+      padding: 0 var(--space-sm);
+      margin-left: var(--space-xs);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* Sticky-free Quick Navigation Strip */
+    .toc-bar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    /* Section Structure */
+    .section-block {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .section-block.wash {
+      background: var(--surface-container-low);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+      font-size: 0.96rem;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--background);
+      color: var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-low);
+    }
+    .btn.btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn.btn-danger-outline {
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn.btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+    .btn.btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Core Thesis Pillars */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .status-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      text-align: left;
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .kpi-card[data-status="alert"] { border-left-color: var(--error); }
+    .kpi-card[data-status="warn"] { border-left-color: var(--warning); }
+    .kpi-card:hover {
+      background: var(--surface-container-low);
+      box-shadow: var(--card-lift);
+    }
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-toggle-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .kpi-card[data-status="alert"] .kpi-value { color: var(--error); }
+    .kpi-card[data-status="ok"] .kpi-value { color: var(--secondary); }
+    .kpi-caption {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .kpi-detail {
+      display: none;
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .kpi-card[aria-expanded="true"] .kpi-detail {
+      display: block;
+    }
+    .kpi-card[aria-expanded="true"] {
+      background: var(--surface-container-low);
+    }
+
+    /* Data Visualization Card (SVG Chart) */
+    .viz-panel {
+      margin-top: var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .viz-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .viz-desc {
+      margin: 0 0 var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .viz-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .viz-svg {
+      display: block;
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+    }
+
+    /* Expandable Accordions (<details>) */
+    .notes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    details.note-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.note-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      list-style: none;
+    }
+    details.note-item summary::-webkit-details-marker { display: none; }
+    details.note-item summary:hover {
+      background: var(--surface-container-low);
+    }
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .summary-arrow {
+      color: var(--primary);
+      font-weight: 800;
+      transition: transform var(--dur-micro) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    details.note-item[open] .summary-arrow {
+      transform: rotate(90deg);
+    }
+    .note-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--card-border);
+      color: var(--on-surface);
+    }
+    .note-body ul {
+      margin: var(--space-md) 0 0;
+      padding-left: var(--space-lg);
+    }
+    .note-body li + li {
+      margin-top: var(--space-sm);
+    }
+
+    /* Case Comparison Grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .case-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-card[data-case="alert"] {
+      border-left-color: var(--error);
+    }
+    .case-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .case-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .case-facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .case-facts li {
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.95rem;
+    }
+    .case-facts li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .case-quote {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin: 0;
+    }
+    .case-card[data-case="alert"] .case-quote {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Interactive Communication 3-Step Simulator */
+    .sim-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .scenario-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .scenario-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .scenario-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .scenario-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .step-card[data-step="2"] { border-top-color: var(--data-4); }
+    .step-card[data-step="3"] { border-top-color: var(--tertiary); }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h4 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* TTM Stage Selector */
+    .ttm-wrap {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--card-border);
+    }
+    .ttm-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .ttm-btn {
+      min-height: 52px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .ttm-btn:hover {
+      border-color: var(--primary);
+    }
+    .ttm-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .ttm-stage-sub {
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+    .ttm-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .ttm-panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .ttm-field {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .ttm-field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Action Checklist with Persistence */
+    .progress-bar-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .checklist-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .checklist-group {
+      margin-top: var(--space-lg);
+    }
+    .checklist-group-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-primary-container);
+    }
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item.done {
+      background: var(--positive-bg);
+      border-color: var(--tertiary);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item label {
+      cursor: pointer;
+      flex: 1;
+      line-height: 1.55;
+    }
+    .check-item.done label {
+      color: var(--secondary);
+    }
+    .check-role {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      margin-right: var(--space-xs);
+    }
+    .memo-box {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .memo-box label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .memo-box textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .save-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.93rem;
+      background: var(--background);
+    }
+    th, td {
+      padding: var(--space-md);
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Footer */
+    .footer-note {
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      padding: var(--space-md) 0;
+    }
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--background);
+    }
+    .back-top:hover {
+      background: var(--surface-container-low);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .masthead, .section-block {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .ttm-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ttm-steps .ttm-btn:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" id="top">
+    <main class="page-grid">
+
+      <!-- Masthead / Course Info -->
+      <header class="masthead">
+        <div class="kicker-row">
+          <span class="chip" data-status="info">基層醫療臨床教學講義</span>
+          <span class="chip">CKD / DKD 早期介入</span>
+          <span class="chip" data-status="warn">含 ASR 逐字稿待確認項目</span>
+        </div>
+        <h1 class="title">健保限制下的臨床痛點：及早辨識自費病人、SGLT2i 介入時機與自費對話技巧</h1>
+        <p class="lede">從台灣 CKD 與透析現況出發，拆解健保「次級預防」門檻外的無症狀高風險族群。透過「團隊口徑一致」、「溝通三步驟」與「跨理論模式分級策略」，讓病人自己看見需求、主動選擇早期護腎與保心治療。</p>
+
+        <div class="meta-strip">
+          <div class="meta-item">
+            <span class="meta-label">主辦單位</span>
+            <span class="meta-val">AstraZeneca（AZ）主辦課程</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">主講者</span>
+            <span class="meta-val">長安診所 呂國樑醫師</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">課程日期</span>
+            <span class="meta-val">2026 年 12 月 13 日</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">適用對象</span>
+            <span class="meta-val">基層診所醫師、護理師、藥師、營養師與櫃檯團隊</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mandatory Warning Banner for TBC items -->
+      <section class="status-banner" aria-label="資料來源與待確認警語">
+        <h2 class="status-banner-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          使用前警語：錄音逐字稿辨識誤差與「待確認」項目說明
+        </h2>
+        <p>本講義依據 2026-12-13 現場課程錄音檔（語音轉文字逐字稿）及筆記 v5 初稿結構整理。由於口語演講常伴隨語音辨識誤植（如藥名縮寫 ST2/HT2 指 SGLT2i、人名與專有名詞音譯、部分百分比或點數口誤），凡需與原課程簡報或最新健保給付條文核對之細節，均於內文標示 <span class="tbc-badge">待確認</span> 並彙整於文末清單，臨床開立處方前請務必以官方指引與健保署公告為準。</p>
+      </section>
+
+      <!-- Quick Navigation -->
+      <nav class="toc-bar" aria-label="講義段落導覽">
+        <p class="toc-title">快速導覽（電腦與手機皆可一鍵跳轉）</p>
+        <div class="toc-links">
+          <a class="toc-link" href="#sec-core">1. 核心重點</a>
+          <a class="toc-link" href="#sec-kpi">2. 關鍵數據互動卡片</a>
+          <a class="toc-link" href="#sec-notes">3. 課程重點筆記</a>
+          <a class="toc-link" href="#sec-cases">4. 臨床案例對照</a>
+          <a class="toc-link" href="#sec-comm">5. 溝通三步驟與 TTM 策略</a>
+          <a class="toc-link" href="#sec-checklist">6. 診所行動檢核表</a>
+          <a class="toc-link" href="#sec-tbc">7. 待確認清單與限制</a>
+        </div>
+      </nav>
+
+      <!-- Section 1: Core Takeaways -->
+      <section class="section-block" id="sec-core">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">一、核心重點：從「推銷藥物」轉向「讓病人想要更健康」</h2>
+            <p class="section-sub">呂國樑醫師強調，自費推廣的核心不在話術推銷，而在建立診所文化、讓連續風險被看見，以及醫師本身的實證信念。</p>
+          </div>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="status-card" data-status="info">
+            <h3>1. 醫師自己先被說服，才有說服力</h3>
+            <p>「我不是要大家掏錢買這個藥，是要大家吃這個藥。」連臨床醫師自己都願意基於實證（如 Statin 初級預防降低 3 年內心血管事件）長期服藥，面對病人時才能真誠傳遞健康長久的價值。</p>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <h3>2. 打破健保門檻：風險是連續性的</h3>
+            <p>健保給付多屬「次級預防」（例如疾病已達特定嚴重度才給付），但臨床風險不會在 HbA1c 6.9% 與 7.0%、或 UACR 299 與 300 之間突然出現。早期無症狀卻屬中高風險的病人，正是 SGLT2i 初級護腎/保心的關鍵介入對象。</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <h3>3. 信任感降低價格敏感度，全隊同頻最重要</h3>
+            <p>不是醫師「叫」病人自費，而是讓病人理解進步空間後「自己說要自費」。從櫃檯、抽血護理師、藥師到營養師口徑一致，配合多年醫病信任感，才能讓病人安心選擇早期保護，不致拖到醫院洗腎。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive KPI Cards & SVG Gap Visualization -->
+      <section class="section-block wash" id="sec-kpi">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">二、關鍵數據互動卡片與治療缺口</h2>
+            <p class="section-sub">點擊任一張數據卡片，即可展開講者在課堂中解析的臨床意義、健保現況與對應溝通切入點。</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="toggleAllKpis(true)">展開全部卡片</button>
+            <button type="button" class="btn" onclick="toggleAllKpis(false)">收合全部卡片</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpi-grid">
+          <button type="button" class="kpi-card" data-status="alert" aria-expanded="false" onclick="toggleKpiCard(this)">
+            <div class="kpi-top">
+              <span class="kpi-label">SGLT2i 實際使用率</span>
+              <span class="kpi-toggle-hint">點擊展開</span>
+            </div>
+            <div class="kpi-value">16.7%</div>
+            <p class="kpi-caption">理論合理覆蓋率應達 70%–80% 以上，介入空間極大</p>
+            <div class="kpi-detail">
+              課程簡報指出，符合慢性腎臟病（CKD）或糖尿病腎病變（DKD）風險的族群中，SGLT2i（逐字稿記為 ST2/SD2/HT2）實際處方比例僅約 16.7%。即使病人會用 AI（ChatGPT / Gemini）查詢，SGLT2i 也是公認糖尿病與護腎的王牌藥物，基層診所可透過健保放寬與自費雙軌補齊缺口。
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-status="warn" aria-expanded="false" onclick="toggleKpiCard(this)">
+            <div class="kpi-top">
+              <span class="kpi-label">台灣透析（洗腎）病人數</span>
+              <span class="kpi-toggle-hint">點擊展開</span>
+            </div>
+            <div class="kpi-value">~88,000+ <span class="tbc-badge">待確認</span></div>
+            <p class="kpi-caption">自 2022 年起發生率與耗用比呈負成長，但挑戰仍在</p>
+            <div class="kpi-detail">
+              課前剛發表之最新統計顯示台灣透析人數約 8.8 萬餘人（逐字稿 ASR 出現「88000, 887000」並有口誤「越來越少」，確切年度報表人數與口徑待確認）。透析醫療費用佔健保總額約 703 億（比例由過去約 8.78% 降至約 8%<span class="tbc-badge">待確認</span>），顯示前期防治計畫有效，但仍須避免病人走向不可逆的透析。
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-status="alert" aria-expanded="false" onclick="toggleKpiCard(this)">
+            <div class="kpi-top">
+              <span class="kpi-label">糖尿病血糖達標率</span>
+              <span class="kpi-toggle-hint">點擊展開</span>
+            </div>
+            <div class="kpi-value">56.2%</div>
+            <p class="kpi-caption">三高當中 LDL 最易達標，血糖與血壓仍有近半未達標</p>
+            <div class="kpi-detail">
+              在三高共病控制中，低密度膽固醇（LDL）相對最容易達標，但血糖達標率僅 56.2%。對照講者提及明年（2027）健保署擬針對 GLP-1 與 SGLT2i 推出獎勵方案（使用達一定月數約有 1,000 點給付方案<span class="tbc-badge">待確認</span>），及早整合血糖與心腎保護更顯重要。
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-status="info" aria-expanded="false" onclick="toggleKpiCard(this)">
+            <div class="kpi-top">
+              <span class="kpi-label">CKD 合併糖尿病比例</span>
+              <span class="kpi-toggle-hint">點擊展開</span>
+            </div>
+            <div class="kpi-value">68.8%</div>
+            <p class="kpi-caption">三高共病為主體；合併心血管疾病佔 15.2% <span class="tbc-badge">待確認</span></p>
+            <div class="kpi-detail">
+              簡報統計 CKD 病人多數同時具有三高共病，其中糖尿病佔比最高（68.8%），合併心血管疾病約 15.2%，另提及高血壓相關佔比 6.3%（ASR 語音斷句有「高血壓病人佔 6.3…然後才 6.3」，各分項確切歸屬與分母定義待對照原簡報確認）。
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-status="ok" aria-expanded="false" onclick="toggleKpiCard(this)">
+            <div class="kpi-top">
+              <span class="kpi-label">eGFR ≥ 60 且低尿蛋白族群</span>
+              <span class="kpi-toggle-hint">點擊展開</span>
+            </div>
+            <div class="kpi-value">約 4–5 成</div>
+            <p class="kpi-caption">KDIGO 熱圖淡色區佔比最多（UACR &lt; 300）</p>
+            <div class="kpi-detail">
+              多數在基層追蹤的 CKD/DKD 病人，eGFR 落在 60 分以上（如簡報分格比例 27% + 16% 約四成多，以及 21.2% 等區間<span class="tbc-badge">待確認</span>），且 UACR 小於 300。這群人不符合健保較嚴格的給付條件，卻已有連續性的心腎風險，正是自費初級介入的核心潛力族群。
+            </div>
+          </button>
+
+          <button type="button" class="kpi-card" data-status="alert" aria-expanded="false" onclick="toggleKpiCard(this)">
+            <div class="kpi-top">
+              <span class="kpi-label">CKD 病人最終預後警示</span>
+              <span class="kpi-toggle-hint">點擊展開</span>
+            </div>
+            <div class="kpi-value">5 死 1 生</div>
+            <p class="kpi-caption">多數人未等到洗腎即死於心血管（CV）併發症</p>
+            <div class="kpi-detail">
+              講者提醒「6 個 CKD 病人到最後常是 5 死 1 生」——在進入透析前，絕大多數死於心肌梗塞、心衰竭等 CV 事件。向病人與家屬溝通時，不只談「保腎延緩洗腎」，更要強調 SGLT2i 能顯著降低「心衰竭住院與心血管死亡風險」，家屬通常最願意為此買單。
+            </div>
+          </button>
+        </div>
+
+        <!-- SVG Chart with Vitals Target Reference Band -->
+        <div class="viz-panel">
+          <h3 class="viz-title">基層 CKD/DKD 治療現況與 SGLT2i 介入目標區間對照</h3>
+          <p class="viz-desc">綠色陰影帶標示課程講者提出之 SGLT2i 理想臨床覆蓋區間（70%–80%）；相較於目前 16.7% 的實際使用率，中間即為早期辨識與自費對話的核心空間。</p>
+          <div class="viz-wrap">
+            <svg class="viz-svg" viewBox="0 0 680 250" role="img" aria-label="SGLT2i 實際使用率 16.7%、血糖達標率 56.2%、CKD 合併糖尿病比例 68.8%，以及 70% 至 80% 理想覆蓋目標帶之橫條圖">
+              <!-- Target Reference Range Band (70% - 80%) -->
+              <!-- Scale: x = 190 + (val / 100) * 440 -->
+              <!-- 70% = 190 + 308 = 498; 80% = 190 + 352 = 542 -->
+              <rect x="498" y="24" width="44" height="176" fill="var(--tertiary)" fill-opacity="0.14"></rect>
+              <line x1="498" y1="24" x2="498" y2="200" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <line x1="542" y1="24" x2="542" y2="200" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <text x="520" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">理想覆蓋目標 70–80%</text>
+
+              <!-- Vertical Gridlines -->
+              <line x1="190" y1="24" x2="190" y2="200" stroke="var(--outline)" stroke-width="1"></line>
+              <line x1="300" y1="24" x2="300" y2="200" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="410" y1="24" x2="410" y2="200" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="520" y1="24" x2="520" y2="200" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <line x1="630" y1="24" x2="630" y2="200" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+              <!-- X-axis labels -->
+              <text x="190" y="220" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">0%</text>
+              <text x="300" y="220" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">25%</text>
+              <text x="410" y="220" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">50%</text>
+              <text x="520" y="220" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">75%</text>
+              <text x="630" y="220" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">100%</text>
+
+              <!-- Row 1: SGLT2i 實際使用率 16.7% -->
+              <text x="178" y="56" text-anchor="end" font-size="13" font-weight="700" fill="var(--on-surface)">SGLT2i 實際使用率</text>
+              <rect x="190" y="38" width="73.5" height="26" rx="3" fill="var(--error)"></rect>
+              <text x="272" y="56" font-size="13" font-weight="800" fill="var(--error)">16.7%（明顯偏低）</text>
+
+              <!-- Row 2: 血糖達標率 56.2% -->
+              <text x="178" y="106" text-anchor="end" font-size="13" font-weight="700" fill="var(--on-surface)">糖尿病血糖達標率</text>
+              <rect x="190" y="88" width="247.3" height="26" rx="3" fill="var(--warning)"></rect>
+              <text x="445" y="106" font-size="13" font-weight="800" fill="var(--warning-ink)">56.2%</text>
+
+              <!-- Row 3: CKD 合併糖尿病 68.8% -->
+              <text x="178" y="156" text-anchor="end" font-size="13" font-weight="700" fill="var(--on-surface)">CKD 合併糖尿病比例</text>
+              <rect x="190" y="138" width="302.7" height="26" rx="3" fill="var(--primary)"></rect>
+              <text x="500" y="156" font-size="13" font-weight="800" fill="var(--on-primary-container)">68.8%</text>
+
+              <!-- Footnote inside SVG -->
+              <text x="190" y="242" font-size="11" fill="var(--on-surface-variant)">資料來源：2026-12-13 課程講述簡報數據（部分子項目口徑標示待確認）</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Expandable Study Notes -->
+      <section class="section-block" id="sec-notes">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">三、課程重點筆記（可展開細讀）</h2>
+            <p class="section-sub">依講述脈絡整理為四大主題，方便醫療團隊依需求展開複習。</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="toggleAllNotes(true)">全部展開</button>
+            <button type="button" class="btn" onclick="toggleAllNotes(false)">全部收合</button>
+          </div>
+        </div>
+
+        <div class="notes-stack" id="notes-stack">
+          <details class="note-item" open>
+            <summary>
+              <span class="summary-left">
+                <span class="summary-arrow" aria-hidden="true">&#9656;</span>
+                1. 醫師自我說服、實證信念與高消費／知識型客群觀察
+              </span>
+              <span class="chip" data-status="info">信念建立</span>
+            </summary>
+            <div class="note-body">
+              <ul>
+                <li><strong>自己吃才敢推薦：</strong>很多心臟科醫師自己也在吃 Statin（甚至自費施打 PCSK9 抑制劑，課堂提及江晨恩醫師、台中徐中和醫師等前輩自身嚴格控脂之案例<span class="tbc-badge">待確認</span>）。若醫師連自己都不願吃，就難以說服患者長期用藥；所謂看診「過勞」，往往源於覺得手上的治療不值得，而無法傳遞「健康長久、長命百歲」的實證信心。</li>
+                <li><strong>12 月期刊初級預防（Primary Prevention）實證：</strong>講者引用 12 月期刊發表之研究指出，高風險族群即使尚未發生心血管循環疾病，及早以 Statin 進行初級預防，在 3 年內的下一次重大心血管事件（next event）仍具顯著保護效應<span class="tbc-badge">待確認</span>。</li>
+                <li><strong>消費力與「問 AI」時代的自費契機：</strong>以台中 Costco（全台最高營業額）、新光三越與竹科、中科工程師（如台積電員工）為例，這群高知識客群會主動用 ChatGPT 或 Gemini 查證治療建議；只要醫師講得出醫學實證、邏輯清楚，病人往往樂意自費買單。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="note-item">
+            <summary>
+              <span class="summary-left">
+                <span class="summary-arrow" aria-hidden="true">&#9656;</span>
+                2. 健保給付落差：為何不能等到 eGFR &lt; 60 或 UACR ≥ 300 才開始？
+              </span>
+              <span class="chip" data-status="alert">臨床痛點</span>
+            </summary>
+            <div class="note-body">
+              <ul>
+                <li><strong>健保制度的「次級預防」限制：</strong>目前健保給付多設在疾病已明顯惡化之後（如講座提及 UACR 200 以上、eGFR 60 以下等給付門檻<span class="tbc-badge">待確認</span>），但在台灣 CKD/DKD 族群分佈中，eGFR ≥ 60 且 UACR &lt; 300 的「淡色中高風險區」才是人數最大宗。</li>
+                <li><strong>無症狀的危險盲區：</strong>腎臟功能通常要掉到 <strong>10% 以下</strong>，病人才會感覺到喘、疲倦等尿毒症症狀；當 eGFR 在 30–40 幾（甚至如案例二的 33）時，病人幾乎完全無感，因此直覺「沒症狀不需要吃藥」。</li>
+                <li><strong>連續性風險（Continuous Risk）衛教觀：</strong>不能讓病人誤以為數值跨過健保紅線才有危險（例如糖化血色素 6.9% 沒事、7.0% 才有風險；或 UACR 299 沒風險、300 才有風險）。微幅異常即代表風險已經啟動，只是高低之別，這正是啟動自費早期保護的合理時機。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="note-item">
+            <summary>
+              <span class="summary-left">
+                <span class="summary-arrow" aria-hidden="true">&#9656;</span>
+                3. 政策趨勢與高齡長照思考（2027 健保獎勵方向與健康 88）
+              </span>
+              <span class="chip" data-status="warn">政策動態</span>
+            </summary>
+            <div class="note-body">
+              <ul>
+                <li><strong>2027 年健保獎勵方向：</strong>講者提及明年（2027）健保署針對 GLP-1 與 SGLT2i 預計推出給付放寬與獎勵方案，若病人持續使用達數個月，院所端約可獲得 1,000 點獎勵機制<span class="tbc-badge">待確認</span>。</li>
+                <li><strong>「健康 88」政策脈絡：</strong>提及賴清德總統具腎臟科醫師背景，推動「健康台灣／健康 88」慢病照護計畫，將大量資源下放賦能基層診所。基層更應把握資源，把高風險慢病患留在社區妥善控制。</li>
+                <li><strong>保心保腎後的未來課題：</strong>用對藥物能降低 CKD 病人早期心血管死亡，讓原本「5 死 1 生」的結局獲得改善；隨著壽命延長，未來高齡照護與高齡透析品質將成為下一波臨床議題。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="note-item">
+            <summary>
+              <span class="summary-left">
+                <span class="summary-arrow" aria-hidden="true">&#9656;</span>
+                4. 全診所團隊一致化（「唐三藏取經」與「悟空吹毛法」）
+              </span>
+              <span class="chip" data-status="ok">團隊建置</span>
+            </summary>
+            <div class="note-body">
+              <ul>
+                <li><strong>外部取經、內部複製：</strong>醫師參加醫學會或課程「取經」回來後，必須轉化為診所內部訓練，講給診所的「沙悟淨、豬八戒」團隊聽——就像孫悟空拔一把毛一吹，讓<strong>櫃檯、抽血護理人員、藥師、營養師與衛教師</strong>說出來的重點全部一致。</li>
+                <li><strong>為什麼醫院醫師有時看輕基層？</strong>講者直言，過去基層容易被看輕，往往是因為院所內部員工教育不足，甚至出現團隊成員向病人傳遞錯誤觀念（如「腎臟病沒藥吃、吃藥就是毒」）。當從櫃檯到藥局都能一致提醒「保護腎臟、注意蛋白質與追蹤趨勢」，病人進診間前就已經建立高度認同。</li>
+                <li><strong>守住社區防線：</strong>基層診所不只跟同業競爭，更要與大醫院競爭，目的是讓病人健康平安留在診所追蹤，不要等到併發症才被迫去醫院洗腎、「一去不回」。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Section 4: Clinical Case Comparisons -->
+      <section class="section-block wash" id="sec-cases">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">四、臨床案例對照：診所氛圍如何決定病人態度</h2>
+            <p class="section-sub">同樣面對長期慢性病管理，為何有的病人主動掏錢買自費藥，有的卻寧可花大錢重訓也不願吃護腎藥？</p>
+          </div>
+        </div>
+
+        <div class="case-grid">
+          <!-- Case 1 -->
+          <article class="case-card" data-case="ok">
+            <div class="case-head">
+              <h3 class="case-title">案例一：LDL 已達標卻主動要求「自費降更低」</h3>
+              <span class="chip">正向診所氛圍</span>
+            </div>
+            <ul class="case-facts">
+              <li><strong>基本病史：</strong>110 年（40 歲）因痛風與高血壓就診，當時 LDL 高達 236 / 215<span class="tbc-badge">待確認</span>，依規定啟用 Statin 治療。</li>
+              <li><strong>指標變化：</strong>2026 年 9 月具備三項風險因子（男性、HDL 36、高血脂病史），設定目標 115；本次抽血結果為 <strong>LDL 97（或 99）</strong>，已達健保標準。</li>
+              <li><strong>反轉對話：</strong>多數（約 8 成）病人看到 LDL 99 會問「可不可以停藥？」；但這位病人（與另一位小學老師病人）卻主動發問：「可不可以再更低一點點？」</li>
+              <li><strong>關鍵推手：</strong>全院人員（營養師、衛教師、醫師）平時就帶看數值趨勢，並以公開新聞中「近 80 歲美國總統川普靠雙重藥物將 LDL 控制在 <strong>52–53</strong>」為例<span class="tbc-badge">待確認</span>。</li>
+            </ul>
+            <blockquote class="case-quote">
+              「健保說 110 就夠了，但我想更好一點！」——一顆十幾元自費藥，病人直接一次買三個月。
+            </blockquote>
+            <details class="note-item">
+              <summary>
+                <span class="summary-left">
+                  <span class="summary-arrow" aria-hidden="true">&#9656;</span>
+                  教學拆解：為何不用推銷就會成交？
+                </span>
+              </summary>
+              <div class="note-body">
+                <ul>
+                  <li>當團隊讓病人知道「90 幾分雖然及格，但高標準者可以做到 50 幾分」，病人自己就會產生想更好的動機。</li>
+                  <li>核心法則：<strong>「病人自己主動說他要怎麼樣，代表你成功；你硬要他怎麼樣，他絕對不會聽。」</strong></li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="case-card" data-case="alert">
+            <div class="case-head">
+              <h3 class="case-title">案例二：花錢重訓吃百匯，卻認「吃藥就是毒」</h3>
+              <span class="chip" data-status="alert">負向觀念警訊</span>
+            </div>
+            <ul class="case-facts">
+              <li><strong>基本病史：</strong>72 歲男性（164 cm、76.1 kg），原於外區衛生所看高血壓，退休後轉診。獨居、太太癌症過世、子女在台北，外貌看來極注重健身。</li>
+              <li><strong>生活地雷：</strong>請私人教練重訓（腰圍一路練到 <strong>105 cm</strong> 甚至被教練勸退放棄），每天吃自助百匯把<strong>「優質蛋白質吃到飽」</strong>想增肌。</li>
+              <li><strong>隱藏危機：</strong>調閱雲端藥歷發現，去年腎功能尚有 60 幾分<span class="tbc-badge">待確認</span>，今年 12 月一抽 <strong>eGFR 驟降至 33</strong>，病人卻完全沒有不適感。</li>
+              <li><strong>認知死結：</strong>退休前竟是具執照之藥師<span class="tbc-badge">待確認</span>！且過去就醫環境灌輸「腎臟病沒藥醫、吃藥就是毒」，寧可花重金請健身教練，卻排斥每月 900–1,000 元的護腎藥。</li>
+            </ul>
+            <blockquote class="case-quote">
+              「你蛋白質吃這麼多又猛練，只會越練越差，最後真的只能來找我洗腎了！」——講者先同理、再點出危機，成功破冰收服病人。
+            </blockquote>
+            <details class="note-item">
+              <summary>
+                <span class="summary-left">
+                  <span class="summary-arrow" aria-hidden="true">&#9656;</span>
+                  教學拆解：如何用三步驟翻轉固執長輩？
+                </span>
+              </summary>
+              <div class="note-body">
+                <ul>
+                  <li><strong>避免正面否定：</strong>不能一開始就指責「你亂吃蛋白質、健身練錯了」，否則專業背景強的病人（退休藥師）立刻關閉溝通大門。</li>
+                  <li><strong>先肯定再示警：</strong>先認同他重訓與補蛋白想維持肌力的好意，接著用雲端對比的 eGFR 下降曲線呈現事實，最後共同討論如何在「保肌力」與「不傷腎」之間取得新平衡。</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Interactive Communication 3-Step & TTM Strategy -->
+      <section class="section-block" id="sec-comm">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">五、自費對話實戰：溝通三步驟 × 跨理論模式（TTM）分級策略</h2>
+            <p class="section-sub">先點選診間最常見的四種卡關情境演練「溝通三步驟」，再依病人的心理準備度切換 TTM 五階段對策。</p>
+          </div>
+        </div>
+
+        <!-- Part A: Interactive 3-Step Simulator -->
+        <div class="sim-box">
+          <h3 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline); font-weight: 800;">實戰演練 A：溝通三步驟（先同理 → 丟觀點 → 共商對策）</h3>
+          <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant); font-size: 0.94rem;">選擇一個病人常見反應，查看講者建議的應對腳本：</p>
+
+          <div class="scenario-pills" role="group" aria-label="選擇診間溝通情境">
+            <button type="button" class="scenario-btn active" data-sc="protein" onclick="selectScenario('protein', this)">情境 1：健身長輩「吃藥是毒，靠重訓吃肉就好」</button>
+            <button type="button" class="scenario-btn" data-sc="asymptomatic" onclick="selectScenario('asymptomatic', this)">情境 2：數值剛及格／無症狀「我這樣夠好了吧？」</button>
+            <button type="button" class="scenario-btn" data-sc="cost" onclick="selectScenario('cost', this)">情境 3：價格猶豫「自費一個月九百一千太貴」</button>
+            <button type="button" class="scenario-btn" data-sc="family" onclick="selectScenario('family', this)">情境 4：家屬陪同「長輩聽不懂 eGFR，到底為何要吃？」</button>
+          </div>
+
+          <div class="step-grid" id="step-output" aria-live="polite">
+            <div class="step-card" data-step="1">
+              <div class="step-num">STEP 1 · 先同理他</div>
+              <h4 id="s1-title">肯定動機與努力</h4>
+              <p id="s1-body"></p>
+            </div>
+            <div class="step-card" data-step="2">
+              <div class="step-num">STEP 2 · 丟出專業想法</div>
+              <h4 id="s2-title">帶入風險與實證</h4>
+              <p id="s2-body"></p>
+            </div>
+            <div class="step-card" data-step="3">
+              <div class="step-num">STEP 3 · 一起討論對策</div>
+              <h4 id="s3-title">共同決策（SDM）</h4>
+              <p id="s3-body"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: TTM 5-Stage Strategy -->
+        <div class="ttm-wrap">
+          <h3 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline); font-weight: 800;">實戰演練 B：跨理論模式（TTM）五階段因材施教策略</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">病人看不到風險、不理解為何治療或不確定價值時，不同階段需用不同策略；點擊各階段切換重點：</p>
+
+          <div class="ttm-steps" role="group" aria-label="跨理論模式五階段">
+            <button type="button" class="ttm-btn active" data-stage="0" onclick="selectTtmStage(0, this)">
+              <span>1. 思考前期</span>
+              <span class="ttm-stage-sub">無知／無感</span>
+            </button>
+            <button type="button" class="ttm-btn" data-stage="1" onclick="selectTtmStage(1, this)">
+              <span>2. 思考期</span>
+              <span class="ttm-stage-sub">知道但猶豫</span>
+            </button>
+            <button type="button" class="ttm-btn" data-stage="2" onclick="selectTtmStage(2, this)">
+              <span>3. 準備期</span>
+              <span class="ttm-stage-sub">問該怎麼辦</span>
+            </button>
+            <button type="button" class="ttm-btn" data-stage="3" onclick="selectTtmStage(3, this)">
+              <span>4. 行動期</span>
+              <span class="ttm-stage-sub">開始用藥</span>
+            </button>
+            <button type="button" class="ttm-btn" data-stage="4" onclick="selectTtmStage(4, this)">
+              <span>5. 維持期</span>
+              <span class="ttm-stage-sub">持續不中斷</span>
+            </button>
+          </div>
+
+          <div class="ttm-panel" id="ttm-panel" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <h4 id="ttm-title" style="margin:0; font-family:var(--font-headline); font-weight:800; font-size:1.15rem;"></h4>
+              <span class="chip" data-status="info" id="ttm-goal-chip"></span>
+            </div>
+            <div class="ttm-panel-grid">
+              <div class="ttm-field">
+                <div class="ttm-field-label">病人心理狀態與表現</div>
+                <div id="ttm-mindset"></div>
+              </div>
+              <div class="ttm-field">
+                <div class="ttm-field-label">團隊溝通與工具策略</div>
+                <div id="ttm-strategy"></div>
+              </div>
+              <div class="ttm-field">
+                <div class="ttm-field-label">家屬／團隊角色配合</div>
+                <div id="ttm-team"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Interactive Clinic Action Checklist with State Persistence -->
+      <section class="section-block wash" id="sec-checklist">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">六、基層診所行動檢核表（可勾選與筆記存檔）</h2>
+            <p class="section-sub">勾選貴院所已落實的項目並記錄團隊調整備忘；進度將透過檢視器狀態系統自動保留。</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger-outline" id="btn-reset-checklist" onclick="resetChecklist(this)">重設檢核進度</button>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-meta">
+            <span id="progress-label">目前完成進度：0 / 10 項（0%）</span>
+            <span class="save-status" id="save-status" aria-live="polite"></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="checklist-controls">
+          <div class="btn-row" role="group" aria-label="篩選檢核項目">
+            <button type="button" class="btn btn-primary" data-filter="all" onclick="filterChecklist('all', this)">顯示全部</button>
+            <button type="button" class="btn" data-filter="todo" onclick="filterChecklist('todo', this)">只看未完成</button>
+            <button type="button" class="btn" data-filter="done" onclick="filterChecklist('done', this)">只看已完成</button>
+          </div>
+        </div>
+
+        <div id="checklist-container">
+          <!-- Rendered dynamically from structured list so filter + state stay synchronized -->
+        </div>
+
+        <div class="memo-box">
+          <label for="clinic-memo">診所內部會議備忘／下一步分工紀錄</label>
+          <textarea id="clinic-memo" placeholder="例如：下週二午休由院長帶藥師、衛教師對齊 eGFR/UACR 衛教話術，並印製衛教單張…" oninput="onMemoInput(this.value)"></textarea>
+        </div>
+      </section>
+
+      <!-- Section 7: TBC List & Source Limitations -->
+      <section class="section-block" id="sec-tbc">
+        <div class="section-header">
+          <div>
+            <h2 class="section-heading">七、待確認（TBC）清單與資料來源限制說明</h2>
+            <p class="section-sub">忠實保留初稿 v5「待確認」標記精神：凡逐字稿受現場口語、語音辨識（ASR）誤差或未見投影片原圖影響之處，均列於下表供團隊覆核。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>項目分類</th>
+                <th>講義呈現／逐字稿原始線索</th>
+                <th>需進一步確認事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>台灣透析人數與費用佔比</strong></td>
+                <td>ASR 記為「88000, 887000」、總點數「703 億」、佔比由「8.78% 降至 8%」</td>
+                <td>確認最新台灣腎病年報或健保署公告之確切透析人口數（約 8.8 萬餘人）與年度總點數口徑。</td>
+              </tr>
+              <tr>
+                <td><strong>CKD 共病與風險格比例</strong></td>
+                <td>糖尿病 68.8%、心血管 15.2%、高血壓段出現兩次「6.3」；eGFR≥60 格提及 27%、16%、21.2%</td>
+                <td>核對 AstraZeneca 課程原簡報 KDIGO 熱圖各格比例與共病分母（是否為 P4P 計畫收案族群）。</td>
+              </tr>
+              <tr>
+                <td><strong>12 月期刊 Statin 初級預防論文</strong></td>
+                <td>ASR 記為「12 月份有一篇文章 WCO... stating primary PR, 3 年內 next event」</td>
+                <td>確認期刊全名（疑為 JAMA/JACC/NEJM 等口音誤辨）、研究名稱與 3 年 MACE 數據原文。</td>
+              </tr>
+              <tr>
+                <td><strong>現行健保 SGLT2i / CKD 給付門檻</strong></td>
+                <td>口述提及「200 以上、60 以下」、「今年 9 月放寬血脂規定」</td>
+                <td>處方與自費判別前，務必查核健保署最新生效之 SGLT2i（CKD/HF/T2D）與降血脂藥物給付條文。</td>
+              </tr>
+              <tr>
+                <td><strong>2027 健保 GLP-1 / SGLT2i 獎勵方案</strong></td>
+                <td>提及明年將放寬並提供使用數月後約「1,000 點」獎勵方案</td>
+                <td>待健保署正式公告方案名稱、追蹤期別與點數申報條件。</td>
+              </tr>
+              <tr>
+                <td><strong>人名與個案細節</strong></td>
+                <td>「江常（江晨恩）」、「徐中河（徐中和）」、座談「蘇醫師、張醫師」、「川普 LDL 52–53」、「去年什麼成是 6（eGFR 60 幾）」、「退休藥師」</td>
+                <td>確認前輩醫師與座談講師之正確中文姓名；核對公開新聞報導中之數值年份，以及個案二前年確切 eGFR 數值。</td>
+              </tr>
+              <tr>
+                <td><strong>生活化衛教數值對照</strong></td>
+                <td>ASR 出現「C180 跟 200x20」、「110 與 115」目標切換</td>
+                <td>確認簡報原意是否為肌酸酐/腎絲球過濾率比喻或自費費用計算式，並依個人病史設定個別化 LDL 目標。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="status-card" data-status="info" style="margin-top: var(--space-lg);">
+          <h3>資料來源與使用範圍聲明</h3>
+          <p>本網頁講義內容彙整自 <strong>2026 年 12 月 13 日 AstraZeneca 主辦課程錄音逐字稿</strong>（長安診所呂國樑醫師主講）及課程筆記 HTML v5 初稿規格。本文件僅供基層醫療團隊內部教學複習與醫病溝通演練參考，不構成個別病人之醫療診斷或用藥處方依據；實際診療與健保申報請依專業臨床判斷及衛生福利部中央健康保險署最新規範辦理。</p>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
+          <span>課程教學講義整理｜長安診所 呂國樑醫師 2026-12-13 演講筆記</span>
+          <a class="back-top" href="#top">回到頁面頂端</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENARIO_DATA = {
+      protein: {
+        s1Title: `肯定他維持肌力的決心`,
+        s1Body: `「大哥，您退休後還願意花錢請教練重訓、這麼注意蛋白質補充，代表您對自己的健康和肌力非常有想法，這點真的很棒！」`,
+        s2Title: `用趨勢圖點出腎臟負擔`,
+        s2Body: `「不過我幫您對比雲端抽血資料，您去年腎功能還有六十幾分，今年已經掉到 33 分，而且腎功能掉到 10% 以下才會有感。在腎功能已經下降的情況下，每天吃太多高蛋白，反而像在幫腎臟加重訓，會越練越差。」`,
+        s3Title: `共同調整飲食與護腎對策`,
+        s3Body: `「我們一起來調整一個兩全其美的方案：重訓維持但別硬練腹部、蛋白質改採適量優質分配，同時評估搭配保護腎臟與心臟的藥物，讓您繼續有體力運動，也不用擔心走上洗腎那條路。」`
+      },
+      asymptomatic: {
+        s1Title: `肯定目前控制穩定的成果`,
+        s1Body: `「您這幾年很配合吃藥追蹤，這次 LDL 控制在 97、而且沒有不舒服，真的比很多沒在顧的人好太多了！」`,
+        s2Title: `帶入「連續風險」與高標對照`,
+        s2Body: `「雖然健保標準是 110 到 115 就及格，但保護血管和腎臟的風險是連續的——不會 109 就完全沒事。就像新聞公開 80 歲的川普，靠用藥把 LDL 控制在 52 到 53；90 幾分雖然及格，但其實還有更安全的進步空間。」`,
+        s3Title: `把選擇權交回給病人`,
+        s3Body: `「如果您希望再往更安全、更長久健康的方向保護自己，我們有自費方案可以補強（或提早用藥保護），一顆費用透明、大約十幾塊錢，您覺得想維持現狀，還是試著往更高標準前進？」`
+      },
+      cost: {
+        s1Title: `理解病人對長期花費的考量`,
+        s1Body: `「您會考量每個月九百到一千元的固定支出，這是非常實際也很負責任的想法，畢竟慢性病是長期的事。」`,
+        s2Title: `轉換視角：對比生活花費與住院風險`,
+        s2Body: `「其實把一天換算下來大約三十塊，不到一杯飲料錢。這類藥物（如 SGLT2i）在研究裡不只是延緩洗腎，還能明顯減少未來心衰竭住院和心血管風險；一旦住院或走到洗腎，家人和自己的時間與花費才是數十倍。」`,
+        s3Title: `討論負擔得起的介入節奏`,
+        s3Body: `「我們先不急著一次開長天期，您可以先試一個月觀察抽血與尿蛋白變化，或等未來健保資格放寬後再評估銜接。我們會幫您把關每一個數值是否有實質進步。」`
+      },
+      family: {
+        s1Title: `感謝家屬陪伴與照顧辛勞`,
+        s1Body: `「謝謝您特地陪爸爸（媽媽）來看診，長輩平時記不住這些抽血英文代號很正常，有家人一起把關真的差很多。」`,
+        s2Title: `對家屬講「保心、防住院」最關鍵`,
+        s2Body: `「跟您報告一個重要觀念：糖尿病或慢性腎臟病長輩，最後最常遇到的危機其實不是洗腎本身，而是心血管併發症和心衰竭住院。現在有實證很好的藥物，除了顧腎臟，更能大幅降低心臟衰竭住院的風險。」`,
+        s3Title: `邀請家屬成為健康守護夥伴`,
+        s3Body: `「如果長輩對自費有猶豫，其實最需要的是家人幫他做這個健康投資的決定。我們今天先把目前風險整理成單張給您帶回去，若有符合健保條件我們優先用健保，若尚差一點門檻，也可以一起決定是否先自費保護。」`
+      }
+    };
+
+    const TTM_DATA = [
+      {
+        title: `階段 1：思考前期（Precontemplation）`,
+        goal: `目標：讓無形的風險「被看見」`,
+        mindset: `完全不知道自己有尿蛋白或腎功能下降（eGFR 30–60 皆無症狀），認為「我沒不舒服、不用改變」，甚至排斥吃藥。`,
+        strategy: `利用健檢紅字與雲端去年/今年趨勢對照圖，破除「沒感覺＝沒事」的迷思；先發給簡單視覺化單張，不急著談自費價格。`,
+        team: `櫃檯與抽血護理師在發檢驗單或量血壓時，即可預告「等等醫師會幫您看腎臟保護分數」，營造全隊關注氛圍。`
+      },
+      {
+        title: `階段 2：思考期（Contemplation）`,
+        goal: `目標：建立「早期治療的價值感」`,
+        mindset: `知道自己有尿蛋白或三高異常，但內心猶豫：「真的有這麼嚴重嗎？現在不嚴重健保沒給付，值得花錢嗎？」`,
+        strategy: `強調「風險是連續性的」，破除「跨過門檻才有病」的誤區；引用高標案例（如川普 LDL 52–53）或 5 死 1 生之 CV 實證，讓病人產生「我想更好」的念頭。`,
+        team: `衛教師／營養師同步補充蛋白質與三高飲食關聯，若長輩猶豫，優先向陪同的太太、女兒或媳婦說明降低心衰住院的價值。`
+      },
+      {
+        title: `階段 3：準備期（Preparation）`,
+        goal: `目標：給出明確且透明的選項`,
+        mindset: `已經認同風險很重要，主動發問：「那我現在應該怎麼辦？健保有給付嗎？自費大概多少？」`,
+        strategy: `清楚列出「健保目前標準 vs. 提前自費介入」的差異與每日／每月花費（透明化），並提供可試用 1–3 個月的低門檻起點。`,
+        team: `藥師與醫師端確認處方選擇、交互作用及衛教重點，讓病人在櫃檯批價領藥時沒有價格落差或資訊斷層。`
+      },
+      {
+        title: `階段 4：行動期（Action）`,
+        goal: `目標：安穩度過用藥初期與建立追蹤`,
+        mindset: `決定開始自費使用 SGLT2i 或進階藥物，常問：「吃這個要注意什麼？多久要回診抽血？」`,
+        strategy: `清楚交代用藥注意事項（適度飲水、個人衛生預防泌尿生殖道感染、生病進食不佳時的暫停原則等臨床常見衛教），並提前預告初期 eGFR 可能微幅生理性下降屬正常現象，避免病人驚慌停藥。`,
+        team: `護理與藥師於首次領藥時再次叮嚀追蹤時程（如 1–3 個月追蹤尿蛋白 UACR 與腎功能），鞏固安全感。`
+      },
+      {
+        title: `階段 5：維持期（Maintenance）`,
+        goal: `目標：回饋正向成果、防止自行停藥`,
+        mindset: `服藥滿 3 個月到半年後感到滿意或數值進步，但容易出現「已經變好了是不是可以停藥？」的想法。`,
+        strategy: `每次回診將 UACR 下降或 eGFR 曲線趨緩（保腎坡度變平）秀給病人看，把「看不見的預防成果」轉化為「看得見的進步分數」。`,
+        team: `全診所持續給予正向鼓勵，將長期追蹤轉化為醫病信任的良性循環，必要時協助接軌未來放寬之健保給付條件。`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk_1`, group: `團隊一致性與內部訓練`, role: `醫師／院長`, text: `檢視自身對實證預防用藥的信念，並在院內定期將醫學會「取經」內容轉化為全員共識。` },
+      { id: `chk_2`, group: `團隊一致性與內部訓練`, role: `全體團隊`, text: `統一櫃檯、抽血護理師、藥師與營養師對「保腎保心、蛋白質適量、不能只靠沒症狀判斷」的衛教口徑。` },
+      { id: `chk_3`, group: `團隊一致性與內部訓練`, role: `藥師／衛教`, text: `建立防呆檢核，避免院內出現「腎臟病沒藥吃」或「吃藥傷腎」等與實證衝突的錯誤訊息。` },
+      { id: `chk_4`, group: `早期辨識與衛教工具`, role: `醫師／護理`, text: `主動盤點診所內 eGFR ≥ 60 且 UACR ＜ 300 的「淡色中高風險」三高族群，不遺漏無症狀者。` },
+      { id: `chk_5`, group: `早期辨識與衛教工具`, role: `醫師`, text: `看診必查雲端藥歷與跨年度 eGFR 下降趨勢（如由 60 幾降至 30 幾），製作可視化趨勢對比。` },
+      { id: `chk_6`, group: `早期辨識與衛教工具`, role: `衛教師`, text: `準備圖文簡明之「連續性風險」與「SGLT2i 護心保腎」衛教單張，方便長輩與陪同家屬帶回討論。` },
+      { id: `chk_7`, group: `看診對話與追蹤機制`, role: `醫師`, text: `遇到觀念固執個案（如只重訓吃高蛋白）先執行「溝通三步驟」：先同理肯定，再帶入風險，最後共同找對策。` },
+      { id: `chk_8`, group: `看診對話與追蹤機制`, role: `醫師／護理`, text: `面對高知識或問 AI 的病人，備妥實證數據與高標對照故事，引導病人主動提出「我想更好」。` },
+      { id: `chk_9`, group: `看診對話與追蹤機制`, role: `醫師`, text: `有家屬（配偶、子女、媳婦）陪同就診時，除保腎外特別說明「降低心衰竭住院與心血管死亡」的價值。` },
+      { id: `chk_10`, group: `看診對話與追蹤機制`, role: `全體團隊`, text: `核對文末「待確認清單」中之健保署最新 SGLT2i 給付與獎勵規定，建立自費轉健保銜接提醒機制。` }
+    ];
+
+    let appState = {
+      checkedIds: [],
+      memo: ``,
+      filter: `all`,
+      activeScenario: `protein`,
+      activeTtm: 0
+    };
+
+    function getShimApi() {
+      if (typeof window !== `undefined` && window.notebookAppApi) {
+        return window.notebookAppApi;
+      }
+      return null;
+    }
+
+    function setSaveStatus(text) {
+      const el = document.getElementById(`save-status`);
+      if (el) el.textContent = text;
+    }
+
+    async function persistState() {
+      const api = getShimApi();
+      if (api && typeof api.setAppState === `function`) {
+        try {
+          await api.setAppState({
+            checkedIds: appState.checkedIds,
+            memo: appState.memo,
+            filter: appState.filter,
+            activeScenario: appState.activeScenario,
+            activeTtm: appState.activeTtm
+          });
+          setSaveStatus(`進度已儲存`);
+        } catch (err) {
+          setSaveStatus(`暫時無法同步儲存`);
+        }
+      } else {
+        setSaveStatus(`本機瀏覽模式（未連結筆記本存檔介面）`);
+      }
+    }
+
+    function toggleKpiCard(btn) {
+      if (!btn) return;
+      const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+      const hint = btn.querySelector(`.kpi-toggle-hint`);
+      if (hint) hint.textContent = isExpanded ? `點擊展開` : `點擊收合`;
+    }
+
+    function toggleAllKpis(expand) {
+      const cards = document.querySelectorAll(`#kpi-grid .kpi-card`);
+      cards.forEach(function (card) {
+        card.setAttribute(`aria-expanded`, expand ? `true` : `false`);
+        const hint = card.querySelector(`.kpi-toggle-hint`);
+        if (hint) hint.textContent = expand ? `點擊收合` : `點擊展開`;
+      });
+    }
+
+    function toggleAllNotes(open) {
+      const items = document.querySelectorAll(`#notes-stack details.note-item`);
+      items.forEach(function (item) {
+        if (open) {
+          item.setAttribute(`open`, ``);
+        } else {
+          item.removeAttribute(`open`);
+        }
+      });
+    }
+
+    function selectScenario(key, btnEl) {
+      const data = SCENARIO_DATA[key];
+      if (!data) return;
+      appState.activeScenario = key;
+
+      const btns = document.querySelectorAll(`.scenario-btn`);
+      btns.forEach(function (b) {
+        b.classList.remove(`active`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`active`);
+      } else {
+        const target = document.querySelector(`.scenario-btn[data-sc="` + key + `"]`);
+        if (target) target.classList.add(`active`);
+      }
+
+      const s1Title = document.getElementById(`s1-title`);
+      const s1Body = document.getElementById(`s1-body`);
+      const s2Title = document.getElementById(`s2-title`);
+      const s2Body = document.getElementById(`s2-body`);
+      const s3Title = document.getElementById(`s3-title`);
+      const s3Body = document.getElementById(`s3-body`);
+
+      if (s1Title) s1Title.textContent = data.s1Title;
+      if (s1Body) s1Body.textContent = data.s1Body;
+      if (s2Title) s2Title.textContent = data.s2Title;
+      if (s2Body) s2Body.textContent = data.s2Body;
+      if (s3Title) s3Title.textContent = data.s3Title;
+      if (s3Body) s3Body.textContent = data.s3Body;
+
+      persistState();
+    }
+
+    function selectTtmStage(index, btnEl) {
+      const data = TTM_DATA[index];
+      if (!data) return;
+      appState.activeTtm = index;
+
+      const btns = document.querySelectorAll(`.ttm-btn`);
+      btns.forEach(function (b) {
+        b.classList.remove(`active`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`active`);
+      } else {
+        const target = document.querySelector(`.ttm-btn[data-stage="` + index + `"]`);
+        if (target) target.classList.add(`active`);
+      }
+
+      const title = document.getElementById(`ttm-title`);
+      const goal = document.getElementById(`ttm-goal-chip`);
+      const mindset = document.getElementById(`ttm-mindset`);
+      const strategy = document.getElementById(`ttm-strategy`);
+      const team = document.getElementById(`ttm-team`);
+
+      if (title) title.textContent = data.title;
+      if (goal) goal.textContent = data.goal;
+      if (mindset) mindset.textContent = data.mindset;
+      if (strategy) strategy.textContent = data.strategy;
+      if (team) team.textContent = data.team;
+
+      persistState();
+    }
+
+    function updateProgressUI() {
+      const total = CHECKLIST_ITEMS.length;
+      const done = appState.checkedIds.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const label = document.getElementById(`progress-label`);
+      const fill = document.getElementById(`progress-fill`);
+      const bar = document.getElementById(`progress-bar`);
+
+      if (label) label.textContent = `目前完成進度：` + done + ` / ` + total + ` 項（` + pct + `%）`;
+      if (fill) fill.style.width = pct + `%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      const groups = [];
+      CHECKLIST_ITEMS.forEach(function (item) {
+        if (groups.indexOf(item.group) === -1) groups.push(item.group);
+      });
+
+      container.innerHTML = ``;
+      let visibleCount = 0;
+
+      groups.forEach(function (groupName) {
+        const groupItems = CHECKLIST_ITEMS.filter(function (item) {
+          if (item.group !== groupName) return false;
+          const isDone = appState.checkedIds.indexOf(item.id) !== -1;
+          if (appState.filter === `done`) return isDone;
+          if (appState.filter === `todo`) return !isDone;
+          return true;
+        });
+
+        if (groupItems.length === 0) return;
+        visibleCount += groupItems.length;
+
+        const groupDiv = document.createElement(`div`);
+        groupDiv.className = `checklist-group`;
+
+        const h3 = document.createElement(`h3`);
+        h3.className = `checklist-group-title`;
+        h3.textContent = groupName;
+        groupDiv.appendChild(h3);
+
+        const ul = document.createElement(`ul`);
+        ul.className = `check-list`;
+
+        groupItems.forEach(function (item) {
+          const isDone = appState.checkedIds.indexOf(item.id) !== -1;
+          const li = document.createElement(`li`);
+          li.className = isDone ? `check-item done` : `check-item`;
+
+          const cb = document.createElement(`input`);
+          cb.type = `checkbox`;
+          cb.id = item.id;
+          cb.checked = isDone;
+          cb.setAttribute(`onchange`, `toggleCheckItem('` + item.id + `', this.checked)`);
+
+          const label = document.createElement(`label`);
+          label.setAttribute(`for`, item.id);
+
+          const roleSpan = document.createElement(`span`);
+          roleSpan.className = `check-role`;
+          roleSpan.textContent = item.role;
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = item.text;
+
+          label.appendChild(roleSpan);
+          label.appendChild(textSpan);
+
+          li.appendChild(cb);
+          li.appendChild(label);
+          ul.appendChild(li);
+        });
+
+        groupDiv.appendChild(ul);
+        container.appendChild(groupDiv);
+      });
+
+      if (visibleCount === 0) {
+        const emptyP = document.createElement(`p`);
+        emptyP.style.color = `var(--on-surface-variant)`;
+        emptyP.style.padding = `var(--space-md) 0`;
+        emptyP.textContent = appState.filter === `done`
+          ? `目前尚未勾選任何完成項目，可切換回「顯示全部」開始檢核。`
+          : `太棒了！所有檢核項目皆已完成，可切換至「只看已完成」回顧成果。`;
+        container.appendChild(emptyP);
+      }
+
+      updateProgressUI();
+    }
+
+    function toggleCheckItem(id, checked) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (checked && idx === -1) {
+        appState.checkedIds.push(id);
+      } else if (!checked && idx !== -1) {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function filterChecklist(mode, btnEl) {
+      appState.filter = mode;
+      const filterBtns = document.querySelectorAll(`.checklist-controls .btn`);
+      filterBtns.forEach(function (b) {
+        b.classList.remove(`btn-primary`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`btn-primary`);
+      } else {
+        const target = document.querySelector(`.checklist-controls .btn[data-filter="` + mode + `"]`);
+        if (target) target.classList.add(`btn-primary`);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    let memoTimer = null;
+    function onMemoInput(val) {
+      appState.memo = val;
+      setSaveStatus(`輸入中…`);
+      if (memoTimer) clearTimeout(memoTimer);
+      memoTimer = setTimeout(function () {
+        persistState();
+      }, 350);
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.className = `btn btn-danger-armed`;
+        btn.textContent = `再點一次確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.className = `btn btn-danger-outline`;
+            btn.textContent = `重設檢核進度`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.className = `btn btn-danger-outline`;
+      btn.textContent = `重設檢核進度`;
+
+      appState.checkedIds = [];
+      appState.memo = ``;
+      const memoEl = document.getElementById(`clinic-memo`);
+      if (memoEl) memoEl.value = ``;
+      renderChecklist();
+      persistState();
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (Array.isArray(saved.checkedIds)) {
+        appState.checkedIds = saved.checkedIds.filter(function (id) {
+          return CHECKLIST_ITEMS.some(function (item) { return item.id === id; });
+        });
+      }
+      if (typeof saved.memo === `string`) {
+        appState.memo = saved.memo;
+      }
+      if (saved.filter === `all` || saved.filter === `todo` || saved.filter === `done`) {
+        appState.filter = saved.filter;
+      }
+      if (typeof saved.activeScenario === `string` && SCENARIO_DATA[saved.activeScenario]) {
+        appState.activeScenario = saved.activeScenario;
+      }
+      if (typeof saved.activeTtm === `number` && TTM_DATA[saved.activeTtm]) {
+        appState.activeTtm = saved.activeTtm;
+      }
+    }
+
+    async function initApp() {
+      const api = getShimApi();
+      if (api && typeof api.getAppState === `function`) {
+        try {
+          const saved = await api.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (err) {
+          // Graceful fallback to defaults
+        }
+      }
+
+      const memoEl = document.getElementById(`clinic-memo`);
+      if (memoEl) memoEl.value = appState.memo;
+
+      // Apply UI state without redundant initial write
+      const scData = SCENARIO_DATA[appState.activeScenario] || SCENARIO_DATA.protein;
+      const s1Title = document.getElementById(`s1-title`);
+      const s1Body = document.getElementById(`s1-body`);
+      const s2Title = document.getElementById(`s2-title`);
+      const s2Body = document.getElementById(`s2-body`);
+      const s3Title = document.getElementById(`s3-title`);
+      const s3Body = document.getElementById(`s3-body`);
+      if (s1Title) s1Title.textContent = scData.s1Title;
+      if (s1Body) s1Body.textContent = scData.s1Body;
+      if (s2Title) s2Title.textContent = scData.s2Title;
+      if (s2Body) s2Body.textContent = scData.s2Body;
+      if (s3Title) s3Title.textContent = scData.s3Title;
+      if (s3Body) s3Body.textContent = scData.s3Body;
+
+      document.querySelectorAll(`.scenario-btn`).forEach(function (b) {
+        b.classList.toggle(`active`, b.dataset.sc === appState.activeScenario);
+      });
+
+      const ttmData = TTM_DATA[appState.activeTtm] || TTM_DATA[0];
+      const ttmTitle = document.getElementById(`ttm-title`);
+      const ttmGoal = document.getElementById(`ttm-goal-chip`);
+      const ttmMindset = document.getElementById(`ttm-mindset`);
+      const ttmStrategy = document.getElementById(`ttm-strategy`);
+      const ttmTeam = document.getElementById(`ttm-team`);
+      if (ttmTitle) ttmTitle.textContent = ttmData.title;
+      if (ttmGoal) ttmGoal.textContent = ttmData.goal;
+      if (ttmMindset) ttmMindset.textContent = ttmData.mindset;
+      if (ttmStrategy) ttmStrategy.textContent = ttmData.strategy;
+      if (ttmTeam) ttmTeam.textContent = ttmData.team;
+
+      document.querySelectorAll(`.ttm-btn`).forEach(function (b) {
+        b.classList.toggle(`active`, Number(b.dataset.stage) === appState.activeTtm);
+      });
+
+      document.querySelectorAll(`.checklist-controls .btn`).forEach(function (b) {
+        b.classList.toggle(`btn-primary`, b.dataset.filter === appState.filter);
+      });
+
+      renderChecklist();
+
+      if (api && typeof api.notifyAppReady === `function`) {
+        api.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<p style='text-align:center;color:#888;font-size:.85rem;padding:24px'>v1.0.0 筆記版，待與講者投影片比對後改版</p></body>
+</html>
